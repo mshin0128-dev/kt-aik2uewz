@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-11-28T20:51:46+09:00",
+ "source_mtime": "2026-11-28T20:54:42+09:00",
  "parts": [
   "胸",
   "背中",
@@ -8491,6 +8491,27 @@
      "volume_kg": 270.0,
      "hands": "両手",
      "total_kg": 30.0
+    },
+    {
+     "date": "2026-11-28",
+     "time": "20:54",
+     "exercise": "ライイングエクステンション",
+     "part": "三頭",
+     "weight_kg": 10.0,
+     "weight_type": "バー",
+     "reps": [
+      10
+     ],
+     "sets": 1,
+     "unknown": [
+      "片手/合計の別"
+     ],
+     "note": null,
+     "raw": "20:54 ライイングエクステンション 10kg(EZバーかダンベルか未確認)×10(1セット目) /負荷量 未確認",
+     "load_kg": null,
+     "load_reps": null,
+     "volume_kg": null,
+     "hands": null
     }
    ],
    "summary_only": null
@@ -10557,6 +10578,6 @@
    "note": null
   }
  },
- "content_hash": "031860860b81",
- "generated_at": "2026-11-28T20:52:45+09:00"
+ "content_hash": "449dc5a3b024",
+ "generated_at": "2026-11-28T20:55:20+09:00"
 }
