@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-11-28T21:27:01+09:00",
+ "source_mtime": "2026-11-28T21:29:59+09:00",
  "parts": [
   "胸",
   "背中",
@@ -8722,6 +8722,27 @@
      "load_reps": 10,
      "volume_kg": 550.0,
      "hands": null
+    },
+    {
+     "date": "2026-11-28",
+     "time": "21:29",
+     "exercise": "レッグエクステンション",
+     "part": "脚",
+     "weight_kg": 60.0,
+     "weight_type": "マシン",
+     "reps": [
+      10
+     ],
+     "sets": 1,
+     "unknown": [
+      "片手/合計の別"
+     ],
+     "note": null,
+     "raw": "21:29 レッグエクステンション 60kg×10(3セット目) /負荷量 60kg×10=600kg",
+     "load_kg": 60.0,
+     "load_reps": 10,
+     "volume_kg": 600.0,
+     "hands": null
     }
    ],
    "summary_only": null
@@ -10788,6 +10809,6 @@
    "note": null
   }
  },
- "content_hash": "3cbf3cdd2963",
- "generated_at": "2026-11-28T21:27:43+09:00"
+ "content_hash": "902823d11e8e",
+ "generated_at": "2026-11-28T21:31:17+09:00"
 }
