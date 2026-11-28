@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-11-28T21:16:16+09:00",
+ "source_mtime": "2026-11-28T21:18:40+09:00",
  "parts": [
   "胸",
   "背中",
@@ -8638,6 +8638,27 @@
      "load_reps": 10,
      "volume_kg": 300.0,
      "hands": null
+    },
+    {
+     "date": "2026-11-28",
+     "time": "21:18",
+     "exercise": "ケーブルプレスダウン",
+     "part": "三頭",
+     "weight_kg": 30.0,
+     "weight_type": "マシン",
+     "reps": [
+      9
+     ],
+     "sets": 1,
+     "unknown": [
+      "片手/合計の別"
+     ],
+     "note": null,
+     "raw": "21:18 ケーブルプレスダウン 30kg×9(3セット目) /負荷量 30kg×9=270kg",
+     "load_kg": 30.0,
+     "load_reps": 9,
+     "volume_kg": 270.0,
+     "hands": null
     }
    ],
    "summary_only": null
@@ -10704,6 +10725,6 @@
    "note": null
   }
  },
- "content_hash": "271be12a5630",
- "generated_at": "2026-11-28T21:17:36+09:00"
+ "content_hash": "721c52f19bd3",
+ "generated_at": "2026-11-28T21:19:11+09:00"
 }
