@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-11-30T12:53:18+09:00",
+ "source_mtime": "2026-11-30T15:23:12+09:00",
  "parts": [
   "胸",
   "背中",
@@ -11017,13 +11017,18 @@
    "note": null
   },
   "2026-11-30": {
-   "kcal": null,
+   "kcal": 1311,
    "kcal_range": null,
-   "protein": null,
-   "items": [],
+   "protein": 45.9,
+   "items": [
+    {
+     "time": "15:22",
+     "text": "ウィンナー6本(1袋約100g相当想定・商品とグラム数は未確認) 概算 約320kcal・P約12g/卵焼き(卵3個) 概算 約270kcal・P約19g/キャベツ75g 概算 約17kcal・P約1g/ポテサラ(量は未確認、写真から約100g想定) 概算 約150kcal・P約2g/チーズ(種類・量は未確認、スライス1枚約18g想定) 概算 約60kcal・P約4g/ご飯315g 約494kcal・P約7.9g"
+    }
+   ],
    "note": null
   }
  },
- "content_hash": "aa754917789a",
- "generated_at": "2026-11-30T13:33:46+09:00"
+ "content_hash": "88108e23a475",
+ "generated_at": "2026-11-30T15:24:12+09:00"
 }
