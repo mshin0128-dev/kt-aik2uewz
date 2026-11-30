@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-11-29T21:59:57+09:00",
+ "source_mtime": "2026-11-30T12:53:18+09:00",
  "parts": [
   "胸",
   "背中",
@@ -8788,6 +8788,130 @@
     }
    ],
    "summary_only": null
+  },
+  {
+   "date": "2026-11-29",
+   "entries": [
+    {
+     "date": "2026-11-29",
+     "time": "05:37",
+     "exercise": "アブローラー",
+     "part": "腹筋",
+     "weight_kg": null,
+     "weight_type": "自重",
+     "reps": [
+      10
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "05:37(11/30早朝報告・11/29分)アブローラー 10回(1セット目)",
+     "load_kg": null,
+     "load_reps": null,
+     "volume_kg": null,
+     "hands": null
+    },
+    {
+     "date": "2026-11-29",
+     "time": "05:37",
+     "exercise": "腕立て伏せ",
+     "part": "胸",
+     "weight_kg": null,
+     "weight_type": "自重",
+     "reps": [
+      10
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "05:37(11/30早朝報告・11/29分)腕立て伏せ 10回(1セット目)",
+     "load_kg": null,
+     "load_reps": null,
+     "volume_kg": null,
+     "hands": null
+    },
+    {
+     "date": "2026-11-29",
+     "time": "05:37",
+     "exercise": "スクワット",
+     "part": "脚",
+     "weight_kg": 10.0,
+     "weight_type": "片手",
+     "reps": [
+      10
+     ],
+     "sets": 1,
+     "unknown": [
+      "片手/合計の別"
+     ],
+     "note": null,
+     "raw": "05:37(11/30早朝報告・11/29分)スクワット 10kg×10(1セット目) /負荷量 10kg×10=100kg",
+     "load_kg": 10.0,
+     "load_reps": 10,
+     "volume_kg": 100.0,
+     "hands": "判断不可"
+    },
+    {
+     "date": "2026-11-29",
+     "time": "05:41",
+     "exercise": "アブローラー",
+     "part": "腹筋",
+     "weight_kg": null,
+     "weight_type": "自重",
+     "reps": [
+      10
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "05:41(11/30早朝報告・11/29分)アブローラー 10回(2セット目)",
+     "load_kg": null,
+     "load_reps": null,
+     "volume_kg": null,
+     "hands": null
+    },
+    {
+     "date": "2026-11-29",
+     "time": "05:41",
+     "exercise": "腕立て伏せ",
+     "part": "胸",
+     "weight_kg": null,
+     "weight_type": "自重",
+     "reps": [
+      10
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "05:41(11/30早朝報告・11/29分)腕立て伏せ 10回(2セット目)",
+     "load_kg": null,
+     "load_reps": null,
+     "volume_kg": null,
+     "hands": null
+    },
+    {
+     "date": "2026-11-29",
+     "time": "05:41",
+     "exercise": "スクワット",
+     "part": "脚",
+     "weight_kg": 10.0,
+     "weight_type": "片手",
+     "reps": [
+      10
+     ],
+     "sets": 1,
+     "unknown": [
+      "片手/合計の別"
+     ],
+     "note": null,
+     "raw": "05:41(11/30早朝報告・11/29分)スクワット 10kg×10(2セット目) /負荷量 10kg×10=100kg",
+     "load_kg": 10.0,
+     "load_reps": 10,
+     "volume_kg": 100.0,
+     "hands": "判断不可"
+    }
+   ],
+   "summary_only": null
   }
  ],
  "bodyweight": [
@@ -8975,6 +9099,11 @@
    "date": "2026-11-29",
    "kg": 77.0,
    "raw": "- 21:59 体重 77.0kg"
+  },
+  {
+   "date": "2026-11-30",
+   "kg": 76.4,
+   "raw": "- 12:52 体重 76.4kg"
   }
  ],
  "exercises": [
@@ -10856,9 +10985,9 @@
    "note": null
   },
   "2026-11-29": {
-   "kcal": 1948,
+   "kcal": 1683,
    "kcal_range": null,
-   "protein": 68.5,
+   "protein": 66.4,
    "items": [
     {
      "time": "21:55",
@@ -10879,11 +11008,22 @@
     {
      "time": "21:55",
      "text": "卵ネギはねぎ玉子(公式 107kcal・P8.1g)×2"
+    },
+    {
+     "time": "03:00",
+     "text": "ごろ(11/30早朝報告・11/29分)オイコス(味・個数は未確認、1個想定) 概算 約92kcal・P約10g"
     }
    ],
    "note": null
+  },
+  "2026-11-30": {
+   "kcal": null,
+   "kcal_range": null,
+   "protein": null,
+   "items": [],
+   "note": null
   }
  },
- "content_hash": "b9a2cc8ce642",
- "generated_at": "2026-11-29T22:00:53+09:00"
+ "content_hash": "aa754917789a",
+ "generated_at": "2026-11-30T13:33:46+09:00"
 }
