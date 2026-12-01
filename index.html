@@ -740,6 +740,10 @@
   .exr-val small { font-size: 13px; font-weight: 600; color: var(--sub); margin-left: 3px; letter-spacing: 0; }
   .exr-val.none { font-size: 15px; font-weight: 600; color: var(--sub); }
   .exr-delta { font-size: 12px; color: var(--sub); font-variant-numeric: tabular-nums; }
+  .exr-sub { font-size: 12px; color: var(--sub); font-variant-numeric: tabular-nums; }
+  .exr-card .equip-block { margin: 0; }
+  .exr-card .equip-subhead { margin: 12px 0 0; }
+  .stat-box-wide { grid-column: 1 / -1; }
   .ex-detail-name { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; margin: 12px 2px 10px; }
   /* 種目詳細：推定1RMベースのカード群 */
   .rm-stats { display: flex; gap: 12px; margin: 2px 0 12px; }
@@ -2552,7 +2556,7 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "v2026.11.26d";
+  var APP_VERSION = "v2026.12.02a";
   var STRENGTH_PARTS = ["胸", "背中", "肩", "二頭", "三頭", "脚", "腹筋"];
   var PART_DISPLAY_ORDER = ["胸", "背中", "肩", "二頭", "三頭", "脚", "腹筋", "有酸素"];
   // 部位ごとの色分けはやめ、すべてアクセントの青に統一（バー・月カレンダーの点・種目カードの線など）。
@@ -2907,6 +2911,15 @@
     if (entry.minutes != null) {
       return [entry.minutes + "分"];
     }
+    if (entry.seconds && entry.seconds.length) {
+      // 時間で記録した自重種目（プランク等）。「左右」は1セットで左右1回ずつ
+      if (entry.sides === "左右") {
+        var out = [];
+        for (var si = 0; si < entry.seconds.length; si += 2) out.push("左右各" + fmtDuration(entry.seconds[si]));
+        return out;
+      }
+      return entry.seconds.map(function (sec) { return fmtDuration(sec); });
+    }
     if (entry.weight_type === "自重") {
       if (entry.reps && entry.reps.length) return entry.reps.map(function (r) { return r + "回"; });
       return ["回数不明"];
@@ -2936,6 +2949,61 @@
   }
   function chartWeightValue(e) { return e.total_kg != null ? e.total_kg : e.weight_kg; }
   function chartSeriesKey(e) { return e.total_kg != null ? "合計(両手)" : e.weight_type; }
+  // ---------- 回数系・時間系（重さのない種目）の集計 ----------
+  // 秒を人が読める表記に（60→「1分」、90→「1分30秒」、30→「30秒」）
+  function fmtDuration(sec) {
+    sec = Math.round(Math.abs(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    if (m && s) return m + "分" + s + "秒";
+    if (m) return m + "分";
+    return s + "秒";
+  }
+  function fmtDurationHtml(sec) {
+    sec = Math.round(Math.abs(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    if (m && s) return m + "<small>分</small>" + s + "<small>秒</small>";
+    if (m) return m + "<small>分</small>";
+    return s + "<small>秒</small>";
+  }
+  function fmtSignedDuration(d) { return (d > 0 ? "+" : (d < 0 ? "-" : "")) + fmtDuration(d); }
+  // その日の1種目分のエントリから：合計回数・1セット最大回数・回数のセット数、合計秒・最長秒・時間のセット数
+  function countSession(list) {
+    var c = { totalReps: null, maxReps: null, repSets: 0, totalSec: null, maxSec: null, secSets: 0 };
+    (list || []).forEach(function (e) {
+      if (e.seconds && e.seconds.length) {
+        e.seconds.forEach(function (sec) {
+          c.totalSec = (c.totalSec || 0) + sec;
+          c.maxSec = c.maxSec == null ? sec : Math.max(c.maxSec, sec);
+        });
+        c.secSets += e.sets != null ? e.sets : 1;
+        return;
+      }
+      if (e.reps && e.reps.length) {
+        e.reps.forEach(function (r) {
+          c.totalReps = (c.totalReps || 0) + r;
+          c.maxReps = c.maxReps == null ? r : Math.max(c.maxReps, r);
+        });
+        c.repSets += getEntrySetsCount(e);
+      }
+    });
+    return c;
+  }
+  // 重さのない種目の計り方：回数があれば "reps"、時間だけなら "time"、どちらも無ければ null
+  function bodyweightMetric(perDate, keys) {
+    var hasReps = false, hasSec = false;
+    (keys || Object.keys(perDate)).forEach(function (k) {
+      (perDate[k] || []).forEach(function (e) {
+        if (e.seconds && e.seconds.length) hasSec = true;
+        else if (e.reps && e.reps.length) hasReps = true;
+      });
+    });
+    return hasReps ? "reps" : (hasSec ? "time" : null);
+  }
+  function hasAnyWeight(perDate) {
+    return Object.keys(perDate).some(function (k) {
+      return (perDate[k] || []).some(function (e) { return chartWeightValue(e) != null; });
+    });
+  }
   function groupEntriesByExercise(entries) {
     var order = [];
     var map = {};
@@ -2983,8 +3051,36 @@
       return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0);
     });
     var runningMax = {};
+    var runSet = {}, runDay = {}, runSecMax = {}, runSecDay = {};
     days.forEach(function (day) {
+      // 回数系・時間系：1セット最大（最長）または1日合計を更新した日に、1日1つだけバッジを付ける
+      var bwGroups = {}, bwOrder = [];
       day.entries.forEach(function (e) {
+        if (chartWeightValue(e) != null || e.part === "有酸素") return;
+        if (!((e.reps && e.reps.length) || (e.seconds && e.seconds.length))) return;
+        if (!bwGroups[e.exercise]) { bwGroups[e.exercise] = []; bwOrder.push(e.exercise); }
+        bwGroups[e.exercise].push(e);
+      });
+      bwOrder.forEach(function (name) {
+        var list = bwGroups[name];
+        var c = countSession(list);
+        var mark = null;
+        if (c.totalReps != null) {
+          var setRec = c.maxReps > (runSet.hasOwnProperty(name) ? runSet[name] : -Infinity);
+          var dayRec = c.totalReps > (runDay.hasOwnProperty(name) ? runDay[name] : -Infinity);
+          if (setRec) { runSet[name] = c.maxReps; mark = list.filter(function (e) { return e.reps && e.reps.length && Math.max.apply(null, e.reps) === c.maxReps; })[0]; }
+          if (dayRec) { runDay[name] = c.totalReps; if (!mark) mark = list.filter(function (e) { return e.reps && e.reps.length; }).pop(); }
+        }
+        if (c.totalSec != null) {
+          var secRec = c.maxSec > (runSecMax.hasOwnProperty(name) ? runSecMax[name] : -Infinity);
+          var secDayRec = c.totalSec > (runSecDay.hasOwnProperty(name) ? runSecDay[name] : -Infinity);
+          if (secRec) { runSecMax[name] = c.maxSec; if (!mark) mark = list.filter(function (e) { return e.seconds && e.seconds.length && Math.max.apply(null, e.seconds) === c.maxSec; })[0]; }
+          if (secDayRec) { runSecDay[name] = c.totalSec; if (!mark) mark = list.filter(function (e) { return e.seconds && e.seconds.length; }).pop(); }
+        }
+        list.forEach(function (e) { e.__isBest = (e === mark); e.__bwBadge = true; });
+      });
+      day.entries.forEach(function (e) {
+        if (e.__bwBadge) { delete e.__bwBadge; return; }
         var v = chartWeightValue(e);
         if (v == null) { e.__isBest = false; return; }
         var prevMax = runningMax.hasOwnProperty(e.exercise) ? runningMax[e.exercise] : -Infinity;
@@ -3328,6 +3424,7 @@
     var parts = [];
     entries.forEach(function (e) {
       if (e.minutes != null) { parts.push(e.minutes + "分"); return; }
+      if (e.seconds && e.seconds.length) { entrySetStrings(e).forEach(function (t) { parts.push(t); }); return; }
       if (!e.reps || !e.reps.length) return;
       if (e.weight_type === "自重" || e.weight_kg == null) {
         e.reps.forEach(function (r) { parts.push("自重 × " + r); });
@@ -3794,11 +3891,14 @@
 
     var progMap = exerciseDatesMap();
     // 進捗リスト（部位内の並びは従来どおり：器具グループ順 → 回数の多い順）
+    // 部位の中を器具の小見出し（ダンベル / ケーブル / マシン / 自重 / その他）で区切る。並びは EQUIP_ORDER
     function renderGroupHtml() {
       var g = groupFor(state.selectedPart);
-      return '<div class="exr-list">' + flatOrderFor(g).map(function (name) {
-        return exerciseRowHtml(name, progMap[name] || {});
-      }).join("") + "</div>";
+      return g.equips.map(function (eq) {
+        return '<div class="equip-block"><div class="equip-subhead">' + escapeHtml(eq.equip) + '</div><div class="exr-list">'
+          + eq.list.map(function (it) { return exerciseRowHtml(it.name, progMap[it.name] || {}); }).join("")
+          + "</div></div>";
+      }).join("");
     }
     function bindExerciseChips() {
       Array.prototype.forEach.call(listEl.querySelectorAll(".exr"), function (btn) {
@@ -3856,8 +3956,8 @@
     });
     return map;
   }
-  // 各回（日）の代表値：重量のある種目は最大重量（chartWeightValue＝片手は合計×2）、
-  // 重量のない種目は有酸素なら合計分数、自重なら最大回数（自己ベストと同じ優先順）。kg を作り出さない。
+  // 各回（日）の代表値：重量のある種目は推定1RM／最大重量（chartWeightValue＝片手は合計×2）、
+  // 重量のない種目は有酸素なら合計分数、回数系（自重）はその日の合計回数、時間系はその日の合計時間。kg を作り出さない。
   // 比較の基準：直近3か月の中で最も古い回（最新の回以外）。窓内に最新の1回しかなければ、窓の直前の回。
   // 推定1RM（Epley式）：重量×（1＋回数/30）
   function est1RM(w, r) { return (w > 0 && r > 0) ? w * (1 + r / 30) : null; }
@@ -3865,6 +3965,7 @@
     var keys = Object.keys(perDate).sort();
     var sessions = keys.map(function (k) {
       var w = null, r = null, mi = null, rm = null;
+      var c = countSession(perDate[k]);
       perDate[k].forEach(function (e) {
         if (e.minutes != null) mi = (mi || 0) + e.minutes;
         var v = chartWeightValue(e);
@@ -3878,13 +3979,14 @@
           });
         }
       });
-      return { date: k, w: w, mi: mi, r: r, rm: rm };
+      // tr＝その日の合計回数、ts＝その日の合計秒（主数字・3か月比較・スパークラインに使う）
+      return { date: k, w: w, mi: mi, r: r, rm: rm, tr: c.totalReps, ts: c.totalSec, c: c };
     });
     var has = function (f) { return sessions.some(function (s) { return s[f] != null; }); };
-    var mode = has("rm") ? "rm" : (has("w") ? "w" : (has("mi") ? "mi" : (has("r") ? "r" : null)));
+    var mode = has("rm") ? "rm" : (has("w") ? "w" : (has("mi") ? "mi" : (has("tr") ? "tr" : (has("ts") ? "ts" : null))));
     var out = { mode: mode, count: keys.length, lastDate: keys.length ? keys[keys.length - 1] : null };
     if (!mode) return out;
-    var pts = sessions.filter(function (s) { return s[mode] != null; }).map(function (s) { return { date: s.date, v: s[mode] }; });
+    var pts = sessions.filter(function (s) { return s[mode] != null; }).map(function (s) { return { date: s.date, v: s[mode], c: s.c }; });
     var today = todayKey();
     var td = dkToDate(today);
     var cutKey = dateToKey(new Date(td.getFullYear(), td.getMonth() - 3, td.getDate(), 12, 0, 0));
@@ -3898,7 +4000,7 @@
     }
     var spark = inWin.slice();
     if (base && base.date < cutKey) spark.unshift({ date: cutKey, v: base.v }); // 窓の直前の値を左端に置く
-    out.unit = (mode === "w" || mode === "rm") ? "kg" : (mode === "mi" ? "分" : "回");
+    out.unit = (mode === "w" || mode === "rm") ? "kg" : (mode === "mi" ? "分" : (mode === "ts" ? "秒" : "回"));
     out.latest = latest;
     out.base = base;
     out.delta = base ? Math.round((latest.v - base.v) * 100) / 100 : null;
@@ -3949,7 +4051,17 @@
       if (pr.lastDate) h += '<span class="exr-delta">最終 ' + escapeHtml(formatDateLabel(pr.lastDate)) + "</span>";
       return h + "</span></button>";
     }
-    h += '<span class="exr-val">' + escapeHtml(fmtNum(pr.mode === "rm" ? Math.round(pr.latest.v * 2) / 2 : pr.latest.v)) + "<small>" + (pr.mode === "rm" ? "kg・推定1RM" : pr.unit) + "</small></span>";
+    if (pr.mode === "ts") {
+      // 時間系：主＝その日の合計時間、直下に最長・セット数
+      h += '<span class="exr-val">' + fmtDurationHtml(pr.latest.v) + "</span>";
+      h += '<span class="exr-sub">最長' + escapeHtml(fmtDuration(pr.latest.c.maxSec)) + "・" + pr.latest.c.secSets + "セット</span>";
+    } else if (pr.mode === "tr") {
+      // 回数系：主＝その日の合計回数、直下に1セット最大回数・セット数
+      h += '<span class="exr-val">' + escapeHtml(fmtNum(pr.latest.v)) + "<small>回</small></span>";
+      h += '<span class="exr-sub">最大' + pr.latest.c.maxReps + "回・" + pr.latest.c.repSets + "セット</span>";
+    } else {
+      h += '<span class="exr-val">' + escapeHtml(fmtNum(pr.mode === "rm" ? Math.round(pr.latest.v * 2) / 2 : pr.latest.v)) + "<small>" + (pr.mode === "rm" ? "kg・推定1RM" : pr.unit) + "</small></span>";
+    }
     if (pr.stale) {
       h += '<span class="exr-delta">最終 ' + escapeHtml(formatDateLabel(pr.latest.date)) + "</span>";
     } else if (pr.delta == null) {
@@ -3957,7 +4069,8 @@
     } else if (pr.delta === 0) {
       h += '<span class="exr-delta">3か月前から <b>変化なし</b></span>';
     } else {
-      h += '<span class="exr-delta' + (pr.delta > 0 ? " up" : "") + '">3か月前から <b>' + (pr.delta > 0 ? "+" : "") + escapeHtml(fmtNum(pr.delta)) + pr.unit + "</b></span>";
+      var deltaText = pr.mode === "ts" ? fmtSignedDuration(pr.delta) : (pr.delta > 0 ? "+" : "") + fmtNum(pr.delta) + pr.unit;
+      h += '<span class="exr-delta' + (pr.delta > 0 ? " up" : "") + '">3か月前から <b>' + escapeHtml(deltaText) + "</b></span>";
     }
     h += '</span><span class="exr-spark-wrap">' + sparklineSvg(pr) + "</span></button>";
     return h;
@@ -3985,7 +4098,20 @@
       var overallMaxReps = sessions.reduce(function (m, s) { return s.maxReps != null ? Math.max(m, s.maxReps) : m; }, 0);
       var trend = withWeight.length >= 2 ? withWeight[withWeight.length - 1].maxWeight - withWeight[withWeight.length - 2].maxWeight : null;
       return { mode: "weight", bestValue: best.maxWeight, bestDate: best.date, maxReps: overallMaxReps, trend: trend };
-    } else if (hasMinutes) {
+    }
+    // 回数系・時間系：1セット最大（最長）と1日合計の、全期間のベストとその日（同値なら最初に達成した日）
+    var bwKind = bodyweightMetric(perDate, dateKeys);
+    if (!hasMinutes && bwKind) {
+      var cs = dateKeys.map(function (k) { var c = countSession(perDate[k]); c.date = k; return c; });
+      var fMax = bwKind === "reps" ? "maxReps" : "maxSec", fTot = bwKind === "reps" ? "totalReps" : "totalSec";
+      var withV = cs.filter(function (c) { return c[fTot] != null; });
+      if (!withV.length) return null;
+      var bMax = withV.reduce(function (a, b) { return (a == null || b[fMax] > a[fMax]) ? b : a; }, null);
+      var bTot = withV.reduce(function (a, b) { return (a == null || b[fTot] > a[fTot]) ? b : a; }, null);
+      var trendT = withV.length >= 2 ? withV[withV.length - 1][fTot] - withV[withV.length - 2][fTot] : null;
+      return { mode: bwKind, bestMax: bMax[fMax], bestMaxDate: bMax.date, bestTotal: bTot[fTot], bestTotalDate: bTot.date, trend: trendT };
+    }
+    if (hasMinutes) {
       var withM = sessions.filter(function (s) { return s.totalMinutes != null; });
       var bestM = withM.reduce(function (a, b) { return (a == null || b.totalMinutes > a.totalMinutes) ? b : a; }, null);
       var trendM = withM.length >= 2 ? withM[withM.length - 1].totalMinutes - withM[withM.length - 2].totalMinutes : null;
@@ -4000,6 +4126,18 @@
   }
   function bestCardHtml(info) {
     if (!info) return "";
+    if (info.mode === "reps" || info.mode === "time") {
+      var isT = info.mode === "time";
+      var fv = function (v) { return isT ? fmtDurationHtml(v) : v + "<small>回</small>"; };
+      var bh = '<div class="card"><div class="section-title">自己ベスト</div><div class="stat-grid">';
+      bh += '<div class="stat-box"><div class="stat-label">' + (isT ? "最長時間" : "1セット最大") + '</div><div class="stat-value">' + fv(info.bestMax) + '</div><div class="li-meta">' + formatDateLabel(info.bestMaxDate) + "</div></div>";
+      bh += '<div class="stat-box"><div class="stat-label">' + (isT ? "1日の合計時間" : "1日合計") + '</div><div class="stat-value">' + fv(info.bestTotal) + '</div><div class="li-meta">' + formatDateLabel(info.bestTotalDate) + "</div></div>";
+      if (info.trend != null) {
+        var tt = isT ? fmtSignedDuration(info.trend) : (info.trend > 0 ? "+" : "") + info.trend + "回";
+        bh += '<div class="stat-box stat-box-wide"><div class="stat-label">' + (isT ? "合計時間" : "合計回数") + "の直近との比較</div><div class=\"stat-value\">" + escapeHtml(tt) + "</div></div>";
+      }
+      return bh + "</div></div>";
+    }
     var trendHtml = "";
     if (info.trend != null) {
       var sign = info.trend >= 0 ? "+" : "";
@@ -4061,6 +4199,8 @@
     var backHtml = '<button type="button" class="ex-back" data-ex-back>' + ICON_CHEVRON_LEFT + "種目一覧</button>"
       + '<h2 class="ex-detail-name">' + escapeHtml(name) + "</h2>";
     var bestInfo = computeExerciseBestInfo(name, dateKeys, perDate);
+    // 回数系・時間系は履歴に「自己ベスト」バッジ（回数・時間で判定）を出す。重量種目は従来どおり
+    var showBwBest = !isAerobic && !hasAnyWeight(perDate) && !!bodyweightMetric(perDate, dateKeys);
     var historyHtml = '<div class="card"><div class="section-title">履歴</div>';
     if (!dateKeys.length) {
       historyHtml += '<div class="empty-msg">記録がありません</div>';
@@ -4069,7 +4209,7 @@
       descKeys.forEach(function (key) {
         var group = { exercise: name, part: perDate[key][0].part, entries: perDate[key] };
         historyHtml += '<div class="li-meta" style="margin:8px 0 2px;font-weight:bold;color:var(--text);">' + formatDateLabel(key) + "</div>";
-        historyHtml += exBlockHtml(group);
+        historyHtml += exBlockHtml(group, { showBest: showBwBest });
       });
     }
     historyHtml += "</div>";
@@ -4344,10 +4484,54 @@
       return;
     }
 
+    var bwKind = hasAnyWeight(perDate) ? null : bodyweightMetric(perDate, periodKeys);
+    if (bwKind) {
+      // 回数系・時間系：軸は回数（または秒）だけ。実線＝その日の合計、破線＝1セット最大（最長）
+      var isT = bwKind === "time";
+      var cs = periodKeys.map(function (k) { return perDate[k] ? countSession(perDate[k]) : null; });
+      var totalData = cs.map(function (c) { return c ? (isT ? c.totalSec : c.totalReps) : null; });
+      var maxData = cs.map(function (c) { return c ? (isT ? c.maxSec : c.maxReps) : null; });
+      var unitLabel = isT ? "秒" : "回";
+      charts.exercise = new Chart(ctx, {
+        type: "line",
+        data: { labels: labels, datasets: [{
+          label: isT ? "合計時間" : "合計回数",
+          data: totalData,
+          borderColor: "#0A84FF", backgroundColor: "#0A84FF",
+          spanGaps: true, tension: 0.25, cubicInterpolationMode: "monotone"
+        }, {
+          label: isT ? "最長" : "1セット最大",
+          data: maxData,
+          borderColor: "#64B5F6", backgroundColor: "#64B5F6",
+          borderDash: [4, 3], spanGaps: true, tension: 0.25, cubicInterpolationMode: "monotone",
+          hideValueLabel: true
+        }] },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          interaction: { mode: "nearest", intersect: false },
+          plugins: {
+            legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 }, color: tcol.text } },
+            tooltip: { enabled: true, callbacks: { label: function (item) {
+              var v = item.parsed.y;
+              return item.dataset.label + " " + (isT ? fmtDuration(v) : v + "回");
+            } } }
+          },
+          layout: { padding: { top: 20 } },
+          scales: {
+            x: { ticks: { color: tcol.sub }, grid: { color: tcol.grid } },
+            y: { beginAtZero: true, grace: "10%", title: { display: true, text: unitLabel, color: tcol.sub }, ticks: { color: tcol.sub, precision: 0 }, grid: { color: tcol.grid } }
+          }
+        },
+        plugins: [valueLabelPlugin]
+      });
+      return;
+    }
+
     var seriesKeys = [];
     periodKeys.forEach(function (k) {
       (perDate[k] || []).forEach(function (e) {
         var key = chartSeriesKey(e);
+        if (chartWeightValue(e) == null) return; // 重さの無い記録で空の「不明の最大重量(kg)」系列を作らない
         if (key && key !== "自重" && key !== "-" && seriesKeys.indexOf(key) === -1) {
           seriesKeys.push(key);
         }

@@ -277,18 +277,60 @@
     {
      "date": "2026-10-03",
      "time": "2:37",
+     "exercise": "プランク",
+     "part": "腹筋",
+     "weight_kg": null,
+     "weight_type": "自重",
+     "reps": null,
+     "sets": 1,
+     "seconds": [
+      60
+     ],
+     "unknown": [],
+     "note": null,
+     "raw": "プランク1分",
+     "load_kg": null,
+     "load_reps": null,
+     "volume_kg": null,
+     "hands": null
+    },
+    {
+     "date": "2026-10-03",
+     "time": "2:37",
      "exercise": "サイドプランク",
      "part": "腹筋",
      "weight_kg": null,
      "weight_type": "自重",
      "reps": null,
-     "sets": null,
-     "unknown": [
-      "回数",
-      "セット数"
+     "sets": 1,
+     "seconds": [
+      30,
+      30
      ],
-     "note": "時間で記録（原文参照）",
-     "raw": "プランク1分・サイドプランク左右30秒・脚を浮かせて1分キープ",
+     "unknown": [],
+     "note": "左右各30秒",
+     "raw": "サイドプランク左右30秒",
+     "sides": "左右",
+     "load_kg": null,
+     "load_reps": null,
+     "volume_kg": null,
+     "hands": null
+    },
+    {
+     "date": "2026-10-03",
+     "time": "2:37",
+     "exercise": "脚を浮かせてキープ",
+     "part": "腹筋",
+     "weight_kg": null,
+     "weight_type": "自重",
+     "reps": null,
+     "sets": 1,
+     "seconds": [
+      60
+     ],
+     "unknown": [],
+     "note": null,
+     "raw": "脚を浮かせて1分キープ",
      "load_kg": null,
      "load_reps": null,
      "volume_kg": null,
@@ -2954,11 +2996,11 @@
      "weight_kg": null,
      "weight_type": "自重",
      "reps": [
-      10
+      20
      ],
      "sets": 1,
      "unknown": [],
-     "note": null,
+     "note": "左右各10回（1セット合計20回として集計）",
      "raw": "13:57 筋トレ ヒールタッチ 自重 左右各10 1セット目",
      "load_kg": null,
      "load_reps": null,
@@ -2992,11 +3034,11 @@
      "weight_kg": null,
      "weight_type": "自重",
      "reps": [
-      10
+      20
      ],
      "sets": 1,
      "unknown": [],
-     "note": null,
+     "note": "左右各10回（1セット合計20回として集計）",
      "raw": "14:00 筋トレ ヒールタッチ 自重 左右各10 2セット目",
      "load_kg": null,
      "load_reps": null,
@@ -4154,12 +4196,12 @@
      "weight_kg": null,
      "weight_type": "自重",
      "reps": null,
-     "sets": null,
-     "unknown": [
-      "回数",
-      "セット数"
+     "sets": 1,
+     "seconds": [
+      60
      ],
-     "note": "時間で記録（原文参照）",
+     "unknown": [],
+     "note": null,
      "raw": "0:36 プランク 1分(1セット目)",
      "load_kg": null,
      "load_reps": null,
@@ -4836,11 +4878,11 @@
      "weight_kg": null,
      "weight_type": "自重",
      "reps": [
-      10
+      20
      ],
      "sets": 1,
      "unknown": [],
-     "note": "左右各10回ずつ",
+     "note": "左右各10回（1セット合計20回として集計）",
      "raw": "14:44 ヒールタッチ 自重左右10回ずつ(1セット目)",
      "load_kg": null,
      "load_reps": null,
@@ -4874,11 +4916,11 @@
      "weight_kg": null,
      "weight_type": "自重",
      "reps": [
-      10
+      20
      ],
      "sets": 1,
      "unknown": [],
-     "note": "左右各10回ずつ",
+     "note": "左右各10回（1セット合計20回として集計）",
      "raw": "14:53 ヒールタッチ 自重左右10回ずつ(2セット目)",
      "load_kg": null,
      "load_reps": null,
@@ -9558,6 +9600,7 @@
   "ラットプルダウン",
   "レッグエクステンション",
   "レッグレイズ",
+  "脚を浮かせてキープ",
   "腕立て伏せ",
   "腹筋"
  ],
@@ -11453,6 +11496,6 @@
    "note": null
   }
  },
- "content_hash": "73137f557730",
- "generated_at": "2026-12-02T00:59:00+09:00"
+ "content_hash": "23c082e6c41d",
+ "generated_at": "2026-12-02T01:19:03+09:00"
 }
