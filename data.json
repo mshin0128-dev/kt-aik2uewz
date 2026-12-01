@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-01T21:08:30+09:00",
+ "source_mtime": "2026-12-01T21:11:37+09:00",
  "parts": [
   "胸",
   "背中",
@@ -9015,6 +9015,26 @@
      "volume_kg": 260.0,
      "hands": "両手",
      "total_kg": 20.0
+    },
+    {
+     "date": "2026-12-01",
+     "time": "21:11",
+     "exercise": "インクラインハンマーカール",
+     "part": "二頭",
+     "weight_kg": 10.0,
+     "weight_type": "片手",
+     "reps": [
+      10
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "21:11 インクラインハンマーカール 片手10kg×10(6セット目) /負荷量 20kg×10=200kg",
+     "load_kg": 20.0,
+     "load_reps": 10,
+     "volume_kg": 200.0,
+     "hands": "両手",
+     "total_kg": 20.0
     }
    ],
    "summary_only": null
@@ -11152,6 +11172,6 @@
    "note": null
   }
  },
- "content_hash": "fa0a95c870a9",
- "generated_at": "2026-12-01T21:10:00+09:00"
+ "content_hash": "824d583f8b6e",
+ "generated_at": "2026-12-01T21:13:06+09:00"
 }
