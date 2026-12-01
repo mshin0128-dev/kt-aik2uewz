@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-01T11:54:25+09:00",
+ "source_mtime": "2026-12-01T19:58:53+09:00",
  "parts": [
   "胸",
   "背中",
@@ -11034,13 +11034,18 @@
    "note": null
   },
   "2026-12-01": {
-   "kcal": null,
+   "kcal": 1152,
    "kcal_range": null,
-   "protein": null,
-   "items": [],
+   "protein": 45,
+   "items": [
+    {
+     "time": "19:58",
+     "text": "ブロッコリー130g 概算 約43kcal・P約5g/卵焼き(卵3個) 概算 約270kcal・P約19g/キャベツ75g 概算 約17kcal・P約1g/ウインナー6本(1袋約100g相当想定・商品とグラム数は未確認) 概算 約320kcal・P約12g/ご飯320g 約502kcal・P約8.0g"
+    }
+   ],
    "note": null
   }
  },
- "content_hash": "bb18f3463321",
- "generated_at": "2026-12-01T11:55:39+09:00"
+ "content_hash": "039708f39e20",
+ "generated_at": "2026-12-01T20:00:03+09:00"
 }
