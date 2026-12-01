@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-01T21:52:32+09:00",
+ "source_mtime": "2026-12-01T21:57:42+09:00",
  "parts": [
   "胸",
   "背中",
@@ -9255,6 +9255,46 @@
      "volume_kg": 250.0,
      "hands": "両手",
      "total_kg": 25.0
+    },
+    {
+     "date": "2026-12-01",
+     "time": "21:57",
+     "exercise": "プリーチャーカール",
+     "part": "二頭",
+     "weight_kg": 10.0,
+     "weight_type": "片手",
+     "reps": null,
+     "sets": null,
+     "unknown": [
+      "回数",
+      "セット数"
+     ],
+     "note": "回数・セット数不明",
+     "raw": "21:57 プリーチャーカール 片手10kg×右10",
+     "load_kg": null,
+     "load_reps": null,
+     "volume_kg": null,
+     "hands": "片腕ずつ"
+    },
+    {
+     "date": "2026-12-01",
+     "time": "21:57",
+     "exercise": "左",
+     "part": "不明",
+     "weight_kg": 10.0,
+     "weight_type": "不明",
+     "reps": null,
+     "sets": 1,
+     "unknown": [
+      "片手/合計の別",
+      "回数"
+     ],
+     "note": "回数不明",
+     "raw": "左9(18セット目) /負荷量 10kg×19(左右計)=190kg",
+     "load_kg": null,
+     "load_reps": null,
+     "volume_kg": null,
+     "hands": null
     }
    ],
    "summary_only": null
@@ -9501,6 +9541,7 @@
   "ラットプルダウン",
   "レッグエクステンション",
   "レッグレイズ",
+  "左",
   "腕立て伏せ",
   "腹筋"
  ],
@@ -11392,6 +11433,6 @@
    "note": null
   }
  },
- "content_hash": "4368ff828a03",
- "generated_at": "2026-12-01T21:53:06+09:00"
+ "content_hash": "217ad9bca1de",
+ "generated_at": "2026-12-01T21:58:54+09:00"
 }
