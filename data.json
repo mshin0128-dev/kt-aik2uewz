@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-01T22:22:43+09:00",
+ "source_mtime": "2026-12-01T22:28:20+09:00",
  "parts": [
   "胸",
   "背中",
@@ -9263,38 +9263,17 @@
      "part": "二頭",
      "weight_kg": 10.0,
      "weight_type": "片手",
-     "reps": null,
-     "sets": null,
-     "unknown": [
-      "回数",
-      "セット数"
+     "reps": [
+      10
      ],
-     "note": "回数・セット数不明",
-     "raw": "21:57 プリーチャーカール 片手10kg×右10",
-     "load_kg": null,
-     "load_reps": null,
-     "volume_kg": null,
-     "hands": "片腕ずつ"
-    },
-    {
-     "date": "2026-12-01",
-     "time": "21:57",
-     "exercise": "左",
-     "part": "不明",
-     "weight_kg": 10.0,
-     "weight_type": "不明",
-     "reps": null,
      "sets": 1,
-     "unknown": [
-      "片手/合計の別",
-      "回数"
-     ],
-     "note": "回数不明",
-     "raw": "左9(18セット目) /負荷量 10kg×19(左右計)=190kg",
-     "load_kg": null,
-     "load_reps": null,
-     "volume_kg": null,
-     "hands": null
+     "unknown": [],
+     "note": "右10回・左9回",
+     "raw": "21:57 プリーチャーカール 片手10kg 右10回・左9回(18セット目) /負荷量 10kg×19=190kg",
+     "load_kg": 10.0,
+     "load_reps": 19,
+     "volume_kg": 190.0,
+     "hands": "片腕ずつ"
     },
     {
      "date": "2026-12-01",
@@ -9303,38 +9282,17 @@
      "part": "二頭",
      "weight_kg": 10.0,
      "weight_type": "片手",
-     "reps": null,
-     "sets": null,
-     "unknown": [
-      "回数",
-      "セット数"
+     "reps": [
+      12
      ],
-     "note": "回数・セット数不明",
-     "raw": "22:05 プリーチャーカール 片手10kg×右12",
-     "load_kg": null,
-     "load_reps": null,
-     "volume_kg": null,
-     "hands": "片腕ずつ"
-    },
-    {
-     "date": "2026-12-01",
-     "time": "22:05",
-     "exercise": "左",
-     "part": "不明",
-     "weight_kg": 10.0,
-     "weight_type": "不明",
-     "reps": null,
      "sets": 1,
-     "unknown": [
-      "片手/合計の別",
-      "回数"
-     ],
-     "note": "回数不明",
-     "raw": "左8(19セット目) /負荷量 10kg×20(左右計)=200kg",
-     "load_kg": null,
-     "load_reps": null,
-     "volume_kg": null,
-     "hands": null
+     "unknown": [],
+     "note": "右12回・左8回",
+     "raw": "22:05 プリーチャーカール 片手10kg 右12回・左8回(19セット目) /負荷量 10kg×20=200kg",
+     "load_kg": 10.0,
+     "load_reps": 20,
+     "volume_kg": 200.0,
+     "hands": "片腕ずつ"
     },
     {
      "date": "2026-12-01",
@@ -9600,7 +9558,6 @@
   "ラットプルダウン",
   "レッグエクステンション",
   "レッグレイズ",
-  "左",
   "腕立て伏せ",
   "腹筋"
  ],
@@ -11492,6 +11449,6 @@
    "note": null
   }
  },
- "content_hash": "4334bbaecc41",
- "generated_at": "2026-12-01T22:23:48+09:00"
+ "content_hash": "7ea91e63eb0a",
+ "generated_at": "2026-12-01T22:29:16+09:00"
 }
