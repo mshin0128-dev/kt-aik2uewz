@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-01T21:13:18+09:00",
+ "source_mtime": "2026-12-01T21:24:02+09:00",
  "parts": [
   "胸",
   "背中",
@@ -9055,6 +9055,26 @@
      "volume_kg": 220.0,
      "hands": "両手",
      "total_kg": 20.0
+    },
+    {
+     "date": "2026-12-01",
+     "time": "21:23",
+     "exercise": "ショルダープレス",
+     "part": "肩",
+     "weight_kg": 10.0,
+     "weight_type": "片手",
+     "reps": [
+      12
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "21:23 ショルダープレス 片手10kg×12(8セット目) /負荷量 20kg×12=240kg",
+     "load_kg": 20.0,
+     "load_reps": 12,
+     "volume_kg": 240.0,
+     "hands": "両手",
+     "total_kg": 20.0
     }
    ],
    "summary_only": null
@@ -11192,6 +11212,6 @@
    "note": null
   }
  },
- "content_hash": "90643bbc554c",
- "generated_at": "2026-12-01T21:14:42+09:00"
+ "content_hash": "40bcfe628c57",
+ "generated_at": "2026-12-01T21:25:12+09:00"
 }
