@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="筋トレ">
-<meta name="theme-color" content="#111316">
+<meta name="theme-color" content="#151210">
 <script>
 (function () {
   try {
@@ -18,7 +18,7 @@
     document.documentElement.setAttribute("data-theme", pref);
     var dark = pref === "dark" || (pref === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
     var tc = document.querySelector('meta[name="theme-color"]');
-    if (tc) tc.setAttribute("content", dark ? "#111316" : "#F3F4F6");
+    if (tc) tc.setAttribute("content", dark ? "#151210" : "#F7F3F0");
     var sb = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
     if (sb) sb.setAttribute("content", dark ? "black-translucent" : "default");
     document.documentElement.style.colorScheme = dark ? "dark" : "light";
@@ -26,79 +26,88 @@
 })();
 </script>
 <meta name="robots" content="noindex,nofollow">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2026111801">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2026111801">
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=2026111801">
-<link rel="manifest" href="manifest.webmanifest?v=2026111801">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2026120201">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2026120201">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=2026120201">
+<link rel="manifest" href="manifest.webmanifest?v=2026120201">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <style>
-  /* ===== デザイントークン（v2026.11.26d-trial 試作：見た目だけ統一） =====
+  /* ===== デザイントークン（v2026.12.02b：単語帳 v2026.11.17・家計簿 v2026.12.02a と同じシリーズのUI。ブランド色はオレンジ #FF8A5B） =====
      色は「役割」で定義し、全画面でこの変数だけを使う。既存の変数名（--card, --sub, --border など）は
-     下の対応表で新トークンに割り当てて互換を保つ。既定はダーク、ライトは [data-theme="light"] と auto。 */
+     下の対応表で新トークンに割り当てて互換を保つ。既定はダーク、ライトは [data-theme="light"] と auto。
+     使い分け：--accent は塗り・バー・線・アイコン、--accent-text はオレンジの文字・数字、
+     --on-accent はオレンジの塗りの上の文字（白は使わない）、--accent-deep は白文字を載せる濃いオレンジ。 */
   :root {
     /* --- 余白（4 / 8 / 12 / 16 / 24 / 32） --- */
     --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
     /* --- 角丸 --- */
-    --r-card: 16px;   /* カード・設定シート */
-    --r-tile: 12px;   /* カード内の数字タイル・写真 */
-    --r-field: 10px;  /* カレンダーのマス・入力欄 */
-    --r-chip: 6px;    /* 小さいチップ */
-    --r-pill: 999px;  /* 期間ピル・セグメント・主なボタン */
+    --r-card: 18px;   /* カード・設定シート */
+    --r-tile: 14px;   /* ボタン・タイル・チップ・入力欄 */
+    --r-field: 10px;  /* カレンダーのマス・写真サムネ */
+    --r-chip: 6px;    /* 小さい印（バッジ） */
+    --r-pill: 999px;  /* セグメント・ピル */
+    --r-tabbar: 28px;
     /* --- 文字 --- */
     --fs-cap: 12px;     /* 補足 */
     --fs-label: 13px;   /* カード見出し（やや太・補足色） */
     --fs-body: 15px;    /* 本文 */
-    --fs-title: 17px;   /* ヘッダーのタイトル */
+    --fs-title: 18px;   /* ヘッダーのタイトル */
     --fs-head: 20px;    /* 画面内の見出し（日付など） */
     --fs-num: 30px;     /* 主要な数値 */
     --fs-num-sm: 22px;  /* 数字タイル */
-    /* --- 色（ダーク） --- */
-    --bg: #111316;            /* 背景：真っ黒をやめて濃いグレー */
-    --card: #1A1D21;          /* カード面：背景より少し明るい */
-    --card-2: #20242A;        /* カードの上に重ねる面（凡例ポップなど） */
-    --surface-alt: #23272D;   /* カード内のくぼみ（タイル・トラック・ボタン） */
-    --line: rgba(255,255,255,0.08);        /* 区切り・カード枠 */
-    --line-strong: rgba(255,255,255,0.14); /* 入力欄の枠など */
-    --text: #F2F4F7;          /* 文字：主 */
-    --sub: #9BA3AE;           /* 文字：補足 */
-    --weak: #6B727C;          /* 文字：弱い（未来の日付・フッター） */
-    --accent: #0A84FF;        /* 強調色（1系統） */
-    --accent-soft: rgba(10,132,255,0.16);  /* 強調色の薄い背景 */
-    --on-accent: #FFFFFF;
+    /* --- 色（ダーク・既定） --- */
+    --bg: #151210;
+    --card: #1F1A17;
+    --card-2: #26201C;
+    --surface-alt: #2A2420;
+    --line: rgba(255,255,255,0.08);
+    --line-strong: rgba(255,255,255,0.14);
+    --text: #F3EEEA;
+    --sub: #A89F99;
+    --weak: #75695F;
+    --accent: #FF8A5B;
+    --accent-text: #FF8A5B;
+    --accent-soft: rgba(255,138,91,0.16);
+    --on-accent: #2A1408;
+    --accent-deep: #C2410C;
+    --chart-line: #FF8A5B;     /* グラフの主線・棒（ダークは --accent と同じ） */
+    --chart-line-2: #FFB89C;   /* グラフの補助線（淡いオレンジの破線） */
     --success: #30D158;
     --success-soft: rgba(48,209,88,0.14);
     --warn: #FFB020;
     --warn-soft: rgba(255,176,32,0.12);
     --danger: #FF5A4F;
     --danger-soft: rgba(255,90,79,0.13);
-    --up: #FF8A65;            /* 増加 */
-    --down: #4FC3F7;          /* 減少 */
-    --seg-bg: #23272D;        /* セグメントの溝 */
-    --seg-thumb: #353B44;     /* セグメントの選択中のつまみ */
+    --up: #FF6B7A;             /* 増加（アクセントのオレンジと紛れないローズ寄り） */
+    --down: #34C3A9;           /* 減少（落ち着いたティール） */
+    --seg-bg: #26201C;
+    --seg-thumb: #3A312B;
     --chart-grid: rgba(255,255,255,0.07);
-    --w-ma: #BF5AF2;          /* 7日移動平均：紫の実線（現行版に戻す） */
-    --w-goal: #D97000;        /* 目標：オレンジ破線（現行版に戻す） */
-    --meal-kcal: #0A84FF;     /* 食事 kcal（全画面で固定） */
-    --meal-p: #34C3A9;        /* 食事 P（全画面で固定） */
-    --cal-track: #2B3037;     /* カレンダーの輪の下地 */
-    --shadow-card: none;      /* ダークは影を使わず、明るさと枠で階層を出す */
+    --w-ma: #BF5AF2;           /* 7日移動平均：紫の実線 */
+    --w-goal: #F0A030;         /* 目標：琥珀寄りのオレンジ破線（実測のオレンジ実線と見分ける） */
+    --meal-kcal: #FF8A5B;      /* 食事 kcal（全画面で固定） */
+    --meal-p: #34C3A9;         /* 食事 P（全画面で固定） */
+    --cal-track: #332B26;
+    --shadow-card: none;
     --shadow-float: 0 12px 32px rgba(0,0,0,0.45);
     --modal-overlay: rgba(0,0,0,0.6);
+    --tabbar-bg: rgba(26,22,19,0.94);
+    --tabbar-border: var(--line);
 
     /* --- 既存の変数名 → 新トークン（互換） --- */
     --card2: var(--card-2);
     --surface: var(--seg-thumb);
     --surface-2: var(--card-2);
     --accent-strong: var(--accent);
-    --accent2: #64B5F6;
+    --accent2: #34C3A9;        /* 写真の比較選択など、アクセントと別の印 */
     --grad-primary: var(--accent);
     --accent-shadow: none;
     --accent-shadow-sm: none;
-    --accent-glow: rgba(10,132,255,0.4);
+    --accent-glow: rgba(255,138,91,0.4);
     --success-shadow: none;
     --header-grad-1: var(--accent);
     --header-grad-2: var(--accent);
-    --teal: #64B5F6;
+    --teal: #34C3A9;
     --border: var(--line-strong);
     --border-soft: var(--line);
     --border-softer: var(--line);
@@ -108,11 +117,9 @@
     --banner-warn-bg: var(--warn-soft);
     --banner-warn-border: rgba(255,176,32,0.30);
     --banner-warn-text: var(--warn);
-    --bw-pill-bg: var(--accent-soft);
+    --bw-pill-bg: rgba(52,195,169,0.14);
     --status-on-bg: var(--success-soft);
     --status-off-bg: var(--danger-soft);
-    --tabbar-bg: rgba(22,25,29,0.94);
-    --tabbar-border: var(--line);
     --tab-pill-bg: var(--surface-alt);
     --radius-lg: var(--r-card);
     --radius: var(--r-card);
@@ -120,10 +127,10 @@
     --radius-sm: var(--r-field);
     --space: var(--sp-4);
     --space-sm: var(--sp-2);
-    --ctl-h: 36px;
+    --ctl-h: 40px;
     --field-h: 48px;
-    --select-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239BA3AE' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-    --ease: cubic-bezier(.2,.7,.3,1);
+    --select-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A89F99' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    --ease: cubic-bezier(.22,1,.36,1);
     --font-label: var(--fs-label);
     --font-base: 16px;
     --font-lg: var(--fs-head);
@@ -132,86 +139,98 @@
     --safe-l: env(safe-area-inset-left, 0px);
     --safe-r: env(safe-area-inset-right, 0px);
     --tabbar-h: 58px;
-    --nav-h: 88px; /* 浮いたピル型タブバー＋余白分の高さ。#app の padding-bottom に使う */
+    --nav-h: 88px; /* 浮いたピル型タブバー＋余白分の高さ。#app の padding-bottom に使う（タブバーを隠しても変えない） */
   }
   :root, :root[data-theme="dark"] { color-scheme: dark; }
   :root[data-theme="light"] {
-    --bg: #F3F4F6;
+    --bg: #F7F3F0;
     --card: #FFFFFF;
     --card-2: #FFFFFF;
-    --surface-alt: #F1F3F5;
-    --line: rgba(17,24,39,0.08);
-    --line-strong: rgba(17,24,39,0.14);
-    --text: #14171C;
-    --sub: #626B77;
-    --weak: #A0A7B1;
-    --accent: #0A7AFF;
-    --accent-soft: rgba(10,122,255,0.10);
+    --surface-alt: #F3EEEA;
+    --line: rgba(60,35,20,0.08);
+    --line-strong: rgba(60,35,20,0.14);
+    --text: #2A2420;
+    --sub: #6F6660;
+    --weak: #A39A94;
+    --accent: #FF8A5B;
+    --accent-text: #C2410C;
+    --accent-soft: rgba(255,138,91,0.16);
+    --on-accent: #2A1408;
+    --accent-deep: #C2410C;
+    --chart-line: #E0602B;
+    --chart-line-2: #F2A27F;
     --success: #1FA94A;
     --success-soft: rgba(31,169,74,0.12);
     --warn: #B26A00;
     --warn-soft: rgba(255,176,32,0.14);
     --danger: #E0392E;
     --danger-soft: rgba(224,57,46,0.10);
-    --up: #E0662F;
-    --down: #0A84C8;
-    --seg-bg: #E9EBEF;
+    --up: #D9485A;
+    --down: #1FA88F;
+    --seg-bg: #EDE6E1;
     --seg-thumb: #FFFFFF;
-    --chart-grid: rgba(17,24,39,0.07);
+    --chart-grid: rgba(60,35,20,0.07);
     --w-ma: #8E44C9;
-    --w-goal: #D97000;
-    --meal-kcal: #0A7AFF;
+    --w-goal: #B87800;
+    --meal-kcal: #FF8A5B;
     --meal-p: #1FA88F;
-    --cal-track: #E6E8EC;
-    --shadow-card: 0 1px 2px rgba(17,24,39,0.04);
-    --shadow-float: 0 10px 28px rgba(17,24,39,0.12);
-    --modal-overlay: rgba(17,24,39,0.36);
+    --cal-track: #EAE2DC;
+    --shadow-card: 0 8px 24px rgba(60,35,20,0.08);
+    --shadow-float: 0 10px 28px rgba(60,35,20,0.14);
+    --modal-overlay: rgba(42,36,32,0.36);
     --tabbar-bg: rgba(255,255,255,0.95);
-    --accent2: #4C9BE8;
-    --teal: #0A84C8;
+    --accent2: #1FA88F;
+    --teal: #1FA88F;
+    --bw-pill-bg: rgba(31,168,143,0.12);
     --banner-error-border: rgba(224,57,46,0.28);
     --banner-warn-border: rgba(178,106,0,0.25);
-    --select-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23626B77' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    --select-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236F6660' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
     color-scheme: light;
   }
   @media (prefers-color-scheme: light) {
     :root[data-theme="auto"] {
-      --bg: #F3F4F6;
+      --bg: #F7F3F0;
       --card: #FFFFFF;
       --card-2: #FFFFFF;
-      --surface-alt: #F1F3F5;
-      --line: rgba(17,24,39,0.08);
-      --line-strong: rgba(17,24,39,0.14);
-      --text: #14171C;
-      --sub: #626B77;
-      --weak: #A0A7B1;
-      --accent: #0A7AFF;
-      --accent-soft: rgba(10,122,255,0.10);
+      --surface-alt: #F3EEEA;
+      --line: rgba(60,35,20,0.08);
+      --line-strong: rgba(60,35,20,0.14);
+      --text: #2A2420;
+      --sub: #6F6660;
+      --weak: #A39A94;
+      --accent: #FF8A5B;
+      --accent-text: #C2410C;
+      --accent-soft: rgba(255,138,91,0.16);
+      --on-accent: #2A1408;
+      --accent-deep: #C2410C;
+      --chart-line: #E0602B;
+      --chart-line-2: #F2A27F;
       --success: #1FA94A;
       --success-soft: rgba(31,169,74,0.12);
       --warn: #B26A00;
       --warn-soft: rgba(255,176,32,0.14);
       --danger: #E0392E;
       --danger-soft: rgba(224,57,46,0.10);
-      --up: #E0662F;
-      --down: #0A84C8;
-      --seg-bg: #E9EBEF;
+      --up: #D9485A;
+      --down: #1FA88F;
+      --seg-bg: #EDE6E1;
       --seg-thumb: #FFFFFF;
-      --chart-grid: rgba(17,24,39,0.07);
+      --chart-grid: rgba(60,35,20,0.07);
       --w-ma: #8E44C9;
-      --w-goal: #D97000;
-      --meal-kcal: #0A7AFF;
+      --w-goal: #B87800;
+      --meal-kcal: #FF8A5B;
       --meal-p: #1FA88F;
-      --cal-track: #E6E8EC;
-      --shadow-card: 0 1px 2px rgba(17,24,39,0.04);
-      --shadow-float: 0 10px 28px rgba(17,24,39,0.12);
-      --modal-overlay: rgba(17,24,39,0.36);
+      --cal-track: #EAE2DC;
+      --shadow-card: 0 8px 24px rgba(60,35,20,0.08);
+      --shadow-float: 0 10px 28px rgba(60,35,20,0.14);
+      --modal-overlay: rgba(42,36,32,0.36);
       --tabbar-bg: rgba(255,255,255,0.95);
-      --accent2: #4C9BE8;
-      --teal: #0A84C8;
+      --accent2: #1FA88F;
+      --teal: #1FA88F;
+      --bw-pill-bg: rgba(31,168,143,0.12);
       --banner-error-border: rgba(224,57,46,0.28);
       --banner-warn-border: rgba(178,106,0,0.25);
-      --select-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23626B77' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      --select-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236F6660' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
       color-scheme: light;
     }
   }
@@ -246,46 +265,58 @@
     padding-left: var(--safe-l);
     padding-right: var(--safe-r);
   }
+  /* ---- ヘッダー（家計簿・単語帳と同じ：平ら・帯なし・タイトル左・右に更新と歯車の線アイコン） ---- */
   header.topbar {
     position: sticky; top: 0; z-index: 10;
     background: var(--bg);
     color: var(--text);
-    padding: calc(10px + var(--safe-t)) 14px 10px;
+    padding: calc(12px + var(--safe-t)) 12px 12px 20px;
+    min-height: calc(56px + var(--safe-t));
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    border-bottom: 1px solid var(--border-softer);
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
   }
   header.topbar .title-wrap {
     flex: 1 1 auto; min-width: 0;
-    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
   }
   header.topbar .title {
-    text-align: center; font-size: 16px; font-weight: 800; letter-spacing: 0.06em;
-    line-height: 1.25; overflow-wrap: anywhere;
+    min-width: 0; max-width: 100%;
+    font-size: 18px; font-weight: 600; letter-spacing: 0.14em; line-height: 1.3;
+    color: var(--text); text-align: left;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   header.topbar .title-cap {
-    font-size: 9px; font-weight: 600; letter-spacing: 0.28em; text-indent: 0.28em;
-    color: var(--accent); line-height: 1;
+    max-width: 100%;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--sub); line-height: 1.3;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
+  header.topbar .hdr-actions { flex: 0 0 auto; display: flex; align-items: center; gap: 2px; }
   header.topbar .reload-btn, header.topbar .settings-btn {
     flex: 0 0 auto;
-    width: 38px; height: 38px;
-    background: var(--card); border: 1px solid var(--border-softer); color: var(--sub);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; padding: 0;
-    transition: background .15s var(--ease), color .15s var(--ease), transform .15s var(--ease);
+    width: 40px; height: 40px;
+    background: transparent; border: 1px solid transparent; color: var(--sub);
+    border-radius: 12px;
+    display: grid; place-items: center;
+    cursor: pointer; padding: 0; margin: 0;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .14s var(--ease);
   }
   @media (hover: hover) and (pointer: fine) {
-    header.topbar .reload-btn:hover, header.topbar .settings-btn:hover { color: var(--accent); }
+    header.topbar .reload-btn:hover, header.topbar .settings-btn:hover { color: var(--accent-text); }
   }
-  header.topbar .reload-btn:active, header.topbar .settings-btn:active { transform: scale(0.92); }
-  header.topbar .reload-btn svg, header.topbar .settings-btn svg { width: 18px; height: 18px; display: block; }
-  header.topbar .settings-btn[aria-pressed="true"] { color: var(--accent); background: var(--chip-active-bg); }
+  header.topbar .reload-btn:active, header.topbar .settings-btn:active { transform: scale(0.97); }
+  header.topbar .reload-btn svg, header.topbar .settings-btn svg { width: 20px; height: 20px; display: block; stroke-width: 1.8; }
+  header.topbar .settings-btn[aria-pressed="true"] { color: var(--accent-text); background: var(--accent-soft); border-color: var(--line); }
   header.topbar .reload-btn.spinning svg { animation: spin 0.7s linear; }
   @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @media (max-width: 340px) {
+    header.topbar { padding-left: 16px; padding-right: 8px; gap: 8px; }
+    header.topbar .title { letter-spacing: 0.08em; }
+    header.topbar .title-cap { letter-spacing: 0.16em; }
+  }
 
   main { flex: 1; padding: 14px 14px 12px; min-width: 0; line-height: 1.5; }
   @media (prefers-reduced-motion: reduce) {
@@ -388,7 +419,7 @@
   }
   .record-seg-btn.active {
     background: var(--grad-primary);
-    color: #fff;
+    color: var(--on-accent);
     box-shadow: var(--accent-shadow-sm);
   }
 
@@ -433,8 +464,8 @@
   .cal-day .cal-ring { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .cal-day .cal-num { position: relative; }
   .cal-day.future { color: #5A5A5E; font-weight: 500; }
-  .cal-day.today .cal-num { color: var(--accent); font-weight: 800; }
-  .cal-day.selected .cal-num { color: #0B1526; font-weight: 800; }
+  .cal-day.today .cal-num { color: var(--accent-text); font-weight: 800; }
+  .cal-day.selected .cal-num { color: var(--on-accent); font-weight: 800; }
   @media (max-width: 359px) { .cal-day { width: 42px; height: 42px; font-size: 15px; } }
   /* カレンダーの凡例ポップオーバー */
   .cal-card { position: relative; }
@@ -490,7 +521,7 @@
     cursor: pointer; transition: transform .15s var(--ease), box-shadow .15s var(--ease), opacity .15s var(--ease);
   }
   .cta-btn:active { transform: scale(0.98); opacity: 0.92; }
-  .cta-btn.primary { border-color: transparent; background: var(--grad-primary); color: #fff; box-shadow: var(--accent-shadow); }
+  .cta-btn.primary { border-color: transparent; background: var(--grad-primary); color: var(--on-accent); box-shadow: var(--accent-shadow); }
   .cta-btn .cta-ico { font-size: 15px; line-height: 1; }
 
   .top-banner {
@@ -507,7 +538,7 @@
   .top-banner button {
     display: block; margin: 8px auto 0; padding: 8px 18px;
     border: none; border-radius: var(--radius-sm);
-    background: var(--accent); color: #fff; font-weight: bold; cursor: pointer;
+    background: var(--accent); color: var(--on-accent); font-weight: bold; cursor: pointer;
   }
 
   .empty-msg { text-align: center; color: var(--sub); padding: 30px 0; font-size: 14px; }
@@ -545,7 +576,7 @@
     transition: background .15s var(--ease), color .15s var(--ease), transform .15s var(--ease);
   }
   .part-chip-btn:active { transform: scale(0.96); }
-  .part-chip-btn.active { background: var(--accent); color: #fff; }
+  .part-chip-btn.active { background: var(--accent); color: var(--on-accent); }
 
   .part-group { min-width: 0; }
   .part-chip-lg { font-size: 14px; padding: 5px 14px; margin-bottom: 10px; }
@@ -595,7 +626,7 @@
     padding: 2px 8px;
     border-radius: 999px;
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     font-size: 10px;
     font-weight: bold;
     white-space: nowrap;
@@ -1030,7 +1061,7 @@
     border: none;
     border-radius: 999px;
     background: var(--grad-primary);
-    color: #fff;
+    color: var(--on-accent);
     font-weight: 700;
     font-size: 14px;
     letter-spacing: 0.03em;
@@ -1174,7 +1205,7 @@
     transition: transform .15s var(--ease), box-shadow .15s var(--ease), opacity .15s var(--ease);
   }
   .add-record-btn[hidden] { display: none; }
-  .add-record-btn.primary { border-color: transparent; background: var(--grad-primary); color: #fff; box-shadow: var(--accent-shadow); }
+  .add-record-btn.primary { border-color: transparent; background: var(--grad-primary); color: var(--on-accent); box-shadow: var(--accent-shadow); }
   .add-record-btn > span { white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
   .add-record-btn svg { width: 22px; height: 22px; display: block; flex: none; }
   .add-record-btn:not(.primary) svg { color: var(--accent); }
@@ -1185,7 +1216,7 @@
   .hub-row { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 62px; padding: 10px 16px; background: none; border: none; border-bottom: 1px solid var(--line); color: var(--text); font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .hub-row:last-child { border-bottom: none; }
   .hub-row:active { background: var(--card2); }
-  .hub-ico { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 11px; background: rgba(10, 132, 255, 0.14); color: var(--accent); display: flex; align-items: center; justify-content: center; }
+  .hub-ico { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 11px; background: var(--accent-soft); color: var(--accent-text); display: flex; align-items: center; justify-content: center; }
   .hub-ico svg { width: 20px; height: 20px; display: block; }
   .hub-label { flex: 1 1 auto; font-size: 16.5px; font-weight: 700; }
   .hub-chev { flex: 0 0 auto; color: var(--sub); display: flex; }
@@ -1246,7 +1277,7 @@
   .menu-card-rule svg { width: 13px; height: 13px; display: block; flex: none; color: var(--accent); }
   .menu-card-go {
     flex: 0 0 auto; min-width: 72px; height: 38px; padding: 0 18px; border-radius: 999px; border: none;
-    background: var(--grad-primary); color: #fff; box-shadow: var(--accent-shadow-sm);
+    background: var(--grad-primary); color: var(--on-accent); box-shadow: var(--accent-shadow-sm);
     font-family: inherit; font-size: 14px; font-weight: 800; letter-spacing: 0.06em; cursor: pointer;
     transition: transform .15s var(--ease);
   }
@@ -1272,7 +1303,7 @@
   .rec-x:active { transform: scale(0.92); }
   .rec-pill {
     min-width: 64px; height: 38px; padding: 0 18px; border-radius: 999px; border: none; white-space: nowrap;
-    background: var(--grad-primary); color: #fff; box-shadow: var(--accent-shadow-sm);
+    background: var(--grad-primary); color: var(--on-accent); box-shadow: var(--accent-shadow-sm);
     font-family: inherit; font-size: 14px; font-weight: 800; letter-spacing: 0.06em; cursor: pointer;
     transition: transform .15s var(--ease), opacity .15s var(--ease);
   }
@@ -1363,7 +1394,7 @@
     transition: background .15s var(--ease), border-color .15s var(--ease);
   }
   .rec-pick-circle svg { width: 16px; height: 16px; display: block; }
-  .rec-pick-row.on .rec-pick-circle { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .rec-pick-row.on .rec-pick-circle { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .rec-pick-row.added { cursor: default; }
   .rec-pick-row.added:active { opacity: 1; }
   .rec-pick-row.added .rec-pick-name { color: var(--sub); }
@@ -1394,7 +1425,7 @@
     display: flex; align-items: center; justify-content: center;
     transition: background .18s var(--ease), color .18s var(--ease), box-shadow .18s var(--ease);
   }
-  .ef-seg-btn.active { background: var(--accent); color: #fff; box-shadow: var(--accent-shadow-sm); }
+  .ef-seg-btn.active { background: var(--accent); color: var(--on-accent); box-shadow: var(--accent-shadow-sm); }
   .ef-label { display: block; font-size: 12px; font-weight: 500; line-height: 1.4; color: var(--sub); margin: 12px 0 4px; padding: 0; text-align: left; }
   .ef-input {
     display: block; width: 100%; min-width: 0; max-width: 100%; margin: 0;
@@ -1612,8 +1643,8 @@
   .add-record-btn.live { animation: sessPulse 1.9s ease-out infinite; }
   @keyframes sessPulse {
     0% { box-shadow: 0 0 0 0 var(--accent-glow), var(--accent-shadow); }
-    70% { box-shadow: 0 0 0 10px rgba(10,132,255,0), var(--accent-shadow); }
-    100% { box-shadow: 0 0 0 0 rgba(10,132,255,0), var(--accent-shadow); }
+    70% { box-shadow: 0 0 0 10px rgba(255,138,91,0), var(--accent-shadow); }
+    100% { box-shadow: 0 0 0 0 rgba(255,138,91,0), var(--accent-shadow); }
   }
   body.sess-open { overflow: hidden; }
   body.sess-open .toast { bottom: calc(190px + var(--safe-b)); }
@@ -1697,7 +1728,7 @@
   .sess-chip.quick { border-color: var(--accent); background: var(--chip-active-bg); }
   .sess-chip.on { border-color: var(--accent); background: var(--chip-active-bg); color: var(--accent); font-weight: 600; }
   .sess-chip.part .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sub); flex: none; }
-  .sess-chip.part.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .sess-chip.part.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .sess-chip.part.on .dot { background: #fff; }
   .sess-linkbtn {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -1722,7 +1753,7 @@
   /* メニューから読み込んだ未入力の種目 */
   .sess-item.pending { background: transparent; border-style: dashed; border-color: var(--border); border-left: 5px solid var(--pc, var(--accent)); }
   .sess-item.pending .sess-item-sum { color: var(--sub); }
-  .sess-mini.primary { background: var(--grad-primary); color: #fff; border-color: transparent; box-shadow: var(--accent-shadow-sm); }
+  .sess-mini.primary { background: var(--grad-primary); color: var(--on-accent); border-color: transparent; box-shadow: var(--accent-shadow-sm); }
   .sess-item-sum { font-size: 14px; font-weight: 400; margin-top: 6px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .sess-item-note { font-size: 12px; color: var(--sub); margin-top: 4px; overflow-wrap: anywhere; }
   .sess-item-act { display: flex; gap: 8px; margin-top: 10px; }
@@ -1799,7 +1830,7 @@
   .sess-num button:first-child { border-radius: 11px 0 0 11px; border-right: 1px solid var(--border); }
   .sess-num button:last-child { border-radius: 0 11px 11px 0; border-left: 1px solid var(--border); }
   .sess-num button:active {
-    background: var(--accent); color: #fff; border-color: var(--accent);
+    background: var(--accent); color: var(--on-accent); border-color: var(--accent);
     box-shadow: inset 0 2px 6px rgba(0,0,0,0.18); transition-duration: 0s;
   }
   .sess-num.reps button { flex-basis: var(--sw); width: var(--sw); font-size: 17px; font-weight: 600; letter-spacing: 0; }
@@ -1867,9 +1898,9 @@
   .sess-rbtn:active { transform: scale(0.9); }
   .sess-rest-prog { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--accent); transition: width .3s linear; }
   .sess-rest.done { background: var(--grad-primary); border-color: transparent; animation: sessFlash .7s ease-in-out infinite alternate; }
-  .sess-rest.done .sess-rest-time b, .sess-rest.done .sess-rest-cap { color: #fff; }
-  .sess-rest.done .sess-rbtn { background: rgba(255,255,255,0.22); color: #fff; }
-  .sess-rest.done .sess-rbtn.close { background: #fff; color: #0A84FF; }
+  .sess-rest.done .sess-rest-time b, .sess-rest.done .sess-rest-cap { color: var(--on-accent); }
+  .sess-rest.done .sess-rbtn { background: rgba(42,20,8,0.14); color: var(--on-accent); }
+  .sess-rest.done .sess-rbtn.close { background: var(--on-accent); color: var(--accent); }
   .sess-rest.done .sess-rest-prog { display: none; }
   @keyframes sessFlash { from { filter: brightness(1); } to { filter: brightness(1.15); } }
   .sess-overlay.rest-on .sess-body { padding-bottom: 100px; }
@@ -1944,7 +1975,7 @@
   }
   .sx-step:first-child { border-radius: 11px 0 0 11px; border-right: 1px solid var(--border); }
   .sx-step:last-child { border-radius: 0 11px 11px 0; border-left: 1px solid var(--border); }
-  .sx-step:active { background: var(--accent); color: #fff; }
+  .sx-step:active { background: var(--accent); color: var(--on-accent); }
   @media (max-width: 374px) {
     .sx-step { flex-basis: 32px; width: 32px; }
     .sx-num input { font-size: 17px; }
@@ -2048,32 +2079,14 @@
   .sess-ico:active { transform: scale(0.94); background: var(--chip-active-bg); }
   .sess-mrow .sess-mini { flex: 0 0 auto; min-width: 60px; }
   /* =====================================================================
-     ThinkUI 試作レイヤー（v2026.11.26d-trial）：見た目だけを全画面で統一する上書き。
-     参考にした考え方：薄い枠のカード／小さなラベル→大きな数値→グラフ（Supabase Reports, Apache-2.0）、
-     真っ黒を避けた階層・点線の基準線・角丸マス（Actual Budget, MIT）、数字カードとグラフカードの枠と余白の統一・
-     グラフ下の凡例（Formbricks, 考え方のみ）、上角丸シート・太いタイトルと小さな補足（Strong/Freeletics, 考え方のみ）。
-     どの製品のマークアップもコピーしていない。機能・データ処理には触れない。
+     シリーズUIレイヤー（v2026.12.02b）：単語帳 v2026.11.17・家計簿 v2026.12.02a と同じ骨格に全画面をそろえる。
+     旧「ThinkUI 試作レイヤー（v2026.11.26d-trial）」をこの一か所に置き換えた（見た目だけ。機能・データ処理には触れない）。
+     カード 18px／ボタン・タイル・チップ 14px／タブバー 28px。ラベル 600・見出し 700・ヒーロー数字 800。
      ===================================================================== */
   html, body { font-size: var(--fs-body); }
   main { padding: var(--sp-4) var(--sp-4) var(--sp-3); }
 
-  /* ---------- ヘッダー：再読み込み（左）・タイトル（中央）・歯車（右） ---------- */
-  header.topbar {
-    padding: calc(var(--sp-2) + var(--safe-t)) var(--sp-4) var(--sp-2);
-    gap: var(--sp-3);
-    background: var(--bg);
-    border-bottom: 1px solid var(--line);
-    min-height: calc(52px + var(--safe-t));
-  }
-  header.topbar .title-wrap { align-items: center; gap: 2px; }
-  header.topbar .title { text-align: center; font-size: var(--fs-title); font-weight: 700; letter-spacing: 0.06em; line-height: 1.25; }
-  header.topbar .title-cap { font-size: 10px; font-weight: 600; letter-spacing: 0.28em; text-indent: 0.28em; color: var(--accent); }
-  header.topbar .reload-btn, header.topbar .settings-btn {
-    width: 36px; height: 36px; background: var(--card); border: 1px solid var(--line); color: var(--sub);
-  }
-  header.topbar .settings-btn[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
-
-  /* ---------- カード：同じ枠・同じ余白・同じ角丸 ---------- */
+  /* ---------- カード：同じ枠・同じ余白・同じ角丸（ライトは影、ダークは影なし） ---------- */
   .card {
     background: var(--card);
     border: 1px solid var(--line);
@@ -2082,56 +2095,95 @@
     margin-bottom: var(--sp-3);
     box-shadow: var(--shadow-card);
   }
-  /* カード見出し：13px・やや太・補足色 */
+  /* カード見出し：13px・600・補足色 */
   .section-title {
     font-size: var(--fs-label); font-weight: 600; color: var(--sub);
-    letter-spacing: 0.02em; line-height: 1.4; margin-bottom: var(--sp-3);
+    letter-spacing: 0.04em; line-height: 1.4; margin-bottom: var(--sp-3);
   }
-  .section-title span { font-size: var(--fs-cap) !important; color: var(--weak) !important; }
+  .section-title span { font-size: var(--fs-cap) !important; color: var(--sub) !important; font-variant-numeric: tabular-nums; }
   .empty-msg { padding: var(--sp-6) 0; font-size: 14px; }
   .app-footer { color: var(--weak); font-size: 11px; margin-top: var(--sp-2); padding: var(--sp-2) 0 var(--sp-1); font-variant-numeric: tabular-nums; }
   .top-banner { border-radius: var(--r-tile); padding: var(--sp-3) var(--sp-4); margin-bottom: var(--sp-3); }
-  .top-banner button { border-radius: var(--r-pill); padding: 8px 18px; }
+  .top-banner button { border-radius: var(--r-pill); padding: 8px 18px; background: var(--accent); color: var(--on-accent); font-weight: 700; }
 
   /* 数値は等幅数字。単位は一段小さく補足色（.u は表示時に自動で付ける） */
-  .stat-value, .li-right, .pace-value, .bar-value, .exr-val, .rm-num, .num, .nav-label, .cal-title, .day-head-date { font-variant-numeric: tabular-nums; }
+  .stat-value, .li-right, .pace-value, .bar-value, .exr-val, .exr-delta, .rm-num, .num, .nav-label, .cal-title, .cal-num,
+  .day-head-date, .ss-item, .day-ex-sub, .month-day, .week-dot-col, .md-date, .mi-time, .photo-overlay-weight,
+  .status-card, .record-seg-btn .rest, .aerobic-row, .rmt-row, .set-chip { font-variant-numeric: tabular-nums; }
   small.u { font-size: 0.56em; font-weight: 600; color: var(--sub); margin-left: 2px; letter-spacing: 0; }
   .li-right small.u, .pace-value small.u { font-size: 0.8em; }
 
-  /* ---------- セグメント（日・週・月／体重・写真）と期間ピル：カプセル型・控えめ ---------- */
-  .record-segment {
-    gap: 2px; margin: 0 0 var(--sp-4); padding: 3px;
-    background: var(--seg-bg); border: none; border-radius: var(--r-pill);
+  /* ---------- 上部の状況カード（記録タブ：今週。家計簿のステータスカードと同じ型） ---------- */
+  .status-card { display: none; }
+  .status-card.show { display: block; }
+  .stat-top { display: flex; gap: 10px; margin-bottom: var(--sp-3); min-width: 0; }
+  .stat-cell { flex: 1 1 0; min-width: 0; background: var(--accent-soft); border-radius: var(--r-tile); padding: 10px 8px; text-align: center; }
+  .stat-cell .num { display: block; font-size: clamp(24px, 7vw, 28px); font-weight: 800; color: var(--accent-text); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; }
+  .stat-cell .num.plain { color: var(--text); }
+  .stat-cell .num small { font-size: 13px; font-weight: 600; color: var(--sub); margin-left: 2px; letter-spacing: 0; }
+  .stat-cell .lbl { display: block; font-size: 12px; color: var(--sub); font-weight: 600; line-height: 1.35; }
+  .status-bar-track { height: 10px; border-radius: var(--r-pill); background: var(--surface-alt); overflow: hidden; }
+  .status-bar-fill { height: 100%; width: 0; background: var(--accent); border-radius: var(--r-pill); transition: width .45s var(--ease); }
+  .stat-note { font-size: 13px; color: var(--sub); margin-top: var(--sp-2); line-height: 1.5; }
+  .stat-note b { color: var(--text); font-weight: 700; }
+  .stat-meta { font-size: 12px; color: var(--sub); margin-top: 2px; }
+  /* 体重タブの状況カード（2×2 の大きな数字） */
+  .status-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .status-grid .stat-cell .num { font-size: clamp(22px, 6.6vw, 26px); white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+
+  /* ---------- 記録：日／週／月の 3 列タイル（単語帳のセットタイル・家計簿の日別／週別／月別） ---------- */
+  .record-segment.record-tiles {
+    gap: var(--sp-2); padding: 0; margin: 0 0 var(--sp-3);
+    background: none; border: none; border-radius: 0;
   }
-  .record-seg-btn {
-    height: 34px; min-height: 34px; border-radius: var(--r-pill);
-    color: var(--sub); font-size: 14px; font-weight: 600; letter-spacing: 0.06em;
+  .record-tiles .record-seg-btn {
+    height: auto; min-height: 64px; padding: 8px 6px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    border: 1px solid var(--line); border-radius: var(--r-tile);
+    background: var(--card); color: var(--text); box-shadow: var(--shadow-card);
+    font-size: 15px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.2;
   }
-  .record-seg-btn.active {
-    background: var(--seg-thumb); color: var(--text); font-weight: 700;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.18);
+  .record-tiles .record-seg-btn .rest { display: block; max-width: 100%; font-size: 11px; font-weight: 600; letter-spacing: 0; color: var(--sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .record-tiles .record-seg-btn.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); box-shadow: none; }
+  .record-tiles .record-seg-btn.active .rest { color: var(--on-accent); opacity: 0.85; }
+
+  /* ---------- セグメント（体重／写真・体重グラフの期間）：1 つの丸い枠の中の選択ピル ---------- */
+  .record-segment.body-segment, .record-segment.weight-range-seg {
+    gap: 2px; margin: 0 0 var(--sp-4); padding: 4px;
+    background: var(--seg-bg); border: 1px solid var(--line); border-radius: var(--r-pill);
+  }
+  .body-segment .record-seg-btn, .weight-range-seg .record-seg-btn {
+    height: 36px; min-height: 36px; border-radius: var(--r-pill);
+    background: transparent; color: var(--sub); box-shadow: none;
+    font-size: 14px; font-weight: 600; letter-spacing: 0.04em;
+  }
+  .body-segment .record-seg-btn.active, .weight-range-seg .record-seg-btn.active {
+    background: var(--seg-thumb); color: var(--accent-text); font-weight: 700;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.16);
   }
   .record-segment.weight-range-seg.show { margin: 0 0 var(--sp-3); }
-  .weight-range-seg .record-seg-btn { height: 30px; min-height: 30px; font-size: 13px; letter-spacing: 0; }
+  .weight-range-seg .record-seg-btn { height: 32px; min-height: 32px; font-size: 13px; letter-spacing: 0; }
 
-  /* ---------- 前後移動（日・週・月・体重） ---------- */
+  /* ---------- 前後移動（日・週・月・体重・食事・写真）：線の矢印、透明の 40px ボタン ---------- */
   .nav-switch { gap: var(--sp-2); margin-bottom: 0; }
   .nav-switch button {
-    width: var(--ctl-h); height: var(--ctl-h);
-    background: var(--surface-alt); border: none; color: var(--text);
+    width: 40px; height: 40px; border-radius: 12px;
+    background: transparent; border: 1px solid transparent; color: var(--sub);
   }
+  .nav-switch button svg { width: 18px; height: 18px; stroke-width: 2; }
+  .nav-switch button:active { background: var(--surface-alt); }
   .nav-switch button[disabled] { opacity: 0.3; }
   .nav-switch .nav-label { font-size: 16px; font-weight: 700; letter-spacing: 0.01em; }
 
   /* ---------- 記録：カレンダー ---------- */
   .cal-card { padding: var(--sp-4) var(--sp-3) var(--sp-3); }
   .cal-head { gap: var(--sp-1); padding: 0 var(--sp-1); margin-bottom: var(--sp-3); }
-  .cal-title { font-size: 18px; font-weight: 700; }
-  .cal-nav, .cal-info-btn { width: 34px; height: 34px; background: var(--surface-alt); color: var(--text); }
-  .cal-info-btn { font-size: 15px; font-weight: 700; font-family: Georgia, "Times New Roman", serif; font-style: italic; color: var(--sub); }
+  .cal-title { font-size: 18px; font-weight: 700; background: none; }
+  .cal-nav, .cal-info-btn { width: 40px; height: 40px; border-radius: 12px; background: transparent; color: var(--sub); border: none; }
+  .cal-info-btn { font-size: 15px; font-weight: 700; font-family: Georgia, "Times New Roman", serif; font-style: italic; }
   .cal-today {
     height: 34px; padding: 0 var(--sp-3); border: none; border-radius: var(--r-pill);
-    background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: 0.02em;
+    background: var(--accent-soft); color: var(--accent-text); font-size: 13px; font-weight: 700; letter-spacing: 0.02em;
   }
   .cal-grid { row-gap: var(--sp-1); }
   .cal-dow { font-size: 11px; font-weight: 600; color: var(--sub); letter-spacing: 0.04em; padding-bottom: var(--sp-1); }
@@ -2139,7 +2191,7 @@
   .cal-dow.sat { color: #6FA8E8; }
   .cal-day { font-size: 15px; font-weight: 600; }
   .cal-day.future { color: var(--weak); font-weight: 500; }
-  .cal-day.today .cal-num { color: var(--accent); font-weight: 800; }
+  .cal-day.today .cal-num { color: var(--accent-text); font-weight: 800; }
   .cal-day.selected .cal-num { color: var(--on-accent); font-weight: 800; }
   .cal-legend {
     top: 60px; left: var(--sp-3); right: var(--sp-3);
@@ -2150,27 +2202,28 @@
   .cal-legend-item { font-size: 12px; }
   .cal-legend-dot { width: 10px; height: 10px; border-radius: 50%; }
 
-  /* 選んだ日の見出しとセッションカード */
+  /* 選んだ日の見出しと部位ごとのカード */
   .day-head { margin: var(--sp-5) var(--sp-1) var(--sp-3); }
-  .day-head-date { font-size: var(--fs-head); font-weight: 800; }
+  .day-head-date { font-size: var(--fs-head); font-weight: 700; }
   .day-head-sub { font-size: var(--fs-cap); color: var(--sub); }
   .sess-sum-row { gap: var(--sp-3); font-size: var(--fs-cap); font-weight: 600; color: var(--sub); margin-bottom: var(--sp-1); }
   .sess-sum-row svg { width: 14px; height: 14px; }
-  .day-part-name { font-size: 15px; font-weight: 800; gap: var(--sp-2); }
+  .day-part-name { font-size: 15px; font-weight: 700; gap: var(--sp-2); color: var(--text); }
   .day-part-dot { width: 8px; height: 8px; border-radius: 50%; }
   .day-ex-row { gap: var(--sp-3); padding: var(--sp-3) 0 0; }
   .day-ex-row + .day-ex-row { border-top: 1px solid var(--line); margin-top: var(--sp-3); }
-  .day-ex-bar { width: 3px; margin: 3px 0 3px; }
+  .day-ex-bar { width: 3px; margin: 3px 0 3px; border-radius: 2px; }
   .day-ex-name { font-size: 16px; font-weight: 700; line-height: 1.35; }
   .day-ex-sub { font-size: 13px; color: var(--sub); margin-top: 2px; }
   .ex-note { font-size: var(--fs-cap); color: var(--sub); margin-top: var(--sp-1); }
   .day-photo-link { font-size: var(--fs-cap); }
   .local-chip { border-radius: var(--r-chip) !important; }
+  .summary-only-box { border-radius: var(--r-card); }
 
-  /* 週・月・日の集計：「ラベル → 大きな数」 */
+  /* 合計セット数のヒーロー：中央揃え・ラベル → 大きな数（--accent-text） */
   .trained-days-box { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; margin-bottom: var(--sp-3); }
   .trained-days-box .lbl { font-size: var(--fs-label); font-weight: 600; color: var(--sub); letter-spacing: 0.08em; }
-  .trained-days-box .num { font-size: 34px; font-weight: 800; color: var(--accent); line-height: 1.15; letter-spacing: -0.02em; }
+  .trained-days-box .num { font-size: 34px; font-weight: 800; color: var(--accent-text); line-height: 1.15; letter-spacing: -0.02em; }
 
   /* 横棒（部位別セット数・食事 kcal/P） */
   .bar-row { gap: var(--sp-3); margin-bottom: var(--sp-3); }
@@ -2179,9 +2232,9 @@
   .bar-fill { border-radius: var(--r-pill); }
   .bar-value { width: auto; min-width: 64px; max-width: 96px; white-space: normal; line-height: 1.3; font-size: var(--fs-cap); color: var(--sub); }
   .part-tag-value { font-size: var(--fs-cap); }
-  /* 有酸素・総負荷量の1行カード：カードの中に箱を重ねず「ラベル　値」の1行にする */
+  /* 有酸素・総負荷量の1行カード */
   .aerobic-row { background: none; border-radius: 0; padding: 0; margin-top: 0; font-size: 14px; color: var(--sub); font-weight: 600; }
-  .aerobic-row > :last-child { color: var(--text); font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .aerobic-row > :last-child { color: var(--text); font-size: 17px; font-weight: 800; }
 
   /* 週：記録のある日は小さな印 */
   .week-dots { gap: 2px; }
@@ -2190,11 +2243,11 @@
   .week-dot.full { background: var(--accent); border-color: var(--accent); }
   .week-dot.summary { background: transparent; border-color: var(--accent); }
 
-  /* 月：角丸のマス */
+  /* 月：角丸のマス（今日は外側の輪＋オレンジの数字） */
   .month-cal { gap: var(--sp-1); }
   .month-cal-dow { font-size: 11px; font-weight: 600; }
-  .month-day { border-radius: var(--r-field); background: var(--surface-alt); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; gap: 3px; }
-  .month-day.today { box-shadow: 0 0 0 1.5px var(--accent) inset; color: var(--accent); }
+  .month-day { border-radius: var(--r-field); background: var(--surface-alt); font-size: 12px; font-weight: 600; gap: 3px; }
+  .month-day.today { box-shadow: 0 0 0 1.5px var(--accent) inset; color: var(--accent-text); }
   .md-dot { width: 5px; height: 5px; }
   .md-dot.summary-dot { width: 5px; height: 5px; background: transparent; border: 1.2px solid var(--sub); }
 
@@ -2207,23 +2260,43 @@
   .stat-box .stat-label { font-size: var(--fs-cap); font-weight: 600; color: var(--sub); letter-spacing: 0.01em; line-height: 1.35; }
   .stat-box .stat-value { font-size: var(--fs-num-sm); font-weight: 800; margin-top: var(--sp-1); line-height: 1.2; letter-spacing: -0.01em; }
   .stat-box .li-meta { margin-top: 2px; }
+  /* 食事の期間平均：状況カードの型（中央揃え・大きな数字） */
+  .meal-avg-card .stat-box { background: var(--accent-soft); }
+  .meal-avg-card .stat-box .stat-value { font-size: clamp(22px, 6.6vw, 26px); }
+  .meal-avg-card .stat-box .stat-value.meal-kcal-val { color: var(--accent-text); }
+  .status-grid .stat-cell .num.txt { font-size: 17px; line-height: 1.35; padding: 5px 0 4px; }
 
-  /* ---------- チップ ---------- */
+  /* ---------- チップ・バッジ ---------- */
   .part-chip { border-radius: var(--r-chip); padding: 2px 8px; font-size: 11px; font-weight: 700; background: var(--surface-alt); color: var(--sub); }
   .part-chip-lg { font-size: 13px; padding: 4px 10px; }
-  .part-chip-btn { height: 32px; padding: 0 var(--sp-3); border-radius: var(--r-pill); font-size: 13px; font-weight: 600; background: var(--surface-alt); color: var(--sub); }
-  .part-chip-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
-  .chip { border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--surface-alt); font-size: 13px; }
-  .chip.active { border-color: transparent; background: var(--accent-soft); color: var(--accent); }
+  .chip { border-radius: var(--r-tile); border: 1px solid var(--line); background: var(--surface-alt); font-size: 13px; }
+  .chip.active { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
   .set-chip { border-radius: var(--r-chip); border: none; background: var(--surface-alt); font-size: 13px; padding: 3px 8px; }
-  .best-badge { border-radius: var(--r-chip); background: var(--accent-soft); color: var(--accent); font-size: 11px; padding: 2px 6px; }
-  .bw-pill { border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent); font-size: 13px; }
+  .best-badge { border-radius: var(--r-chip); background: var(--accent-soft); color: var(--accent-text); font-size: 11px; padding: 2px 6px; }
+  .bw-pill { border-radius: var(--r-pill); background: var(--bw-pill-bg); color: var(--teal); font-size: 13px; }
   .ex-block { border-bottom: 1px solid var(--line); padding: var(--sp-3) 0 var(--sp-3) var(--sp-3); border-left-width: 3px !important; }
   .ex-name { font-size: 15px; font-weight: 700; }
   .load-tag { font-size: 11px; }
 
+  /* ---------- 種目別：部位の 4 列タイル（横スクロールなし、7 つとも常に見える） ---------- */
+  #partChips.part-tiles {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2);
+    overflow: visible; flex-wrap: wrap; padding: 0;
+  }
+  #partChips .part-chip-btn {
+    width: 100%; min-width: 0; height: auto; min-height: 44px; padding: 6px 4px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--line); border-radius: var(--r-tile);
+    background: var(--card); color: var(--text);
+    font-size: 14px; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap;
+  }
+  #partChips .part-chip-btn.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+  @media (max-width: 299px) { #partChips.part-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  /* 器具の小見出し：単語帳の小さなセクションラベル */
+  .equip-subhead { font-size: 12px; font-weight: 600; color: var(--sub); letter-spacing: 0.08em; margin: var(--sp-3) 0 2px; }
+  .equip-block:first-child .equip-subhead { margin-top: var(--sp-1); }
+
   /* ---------- 種目別：一覧と詳細 ---------- */
-  .chip-row-scroll { gap: var(--sp-2); }
   .exr-card { padding: 0 var(--sp-4); }
   .exr { gap: var(--sp-3); padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
   .exr-name { font-size: 15px; font-weight: 700; }
@@ -2234,37 +2307,37 @@
   .exr-delta.up b { color: var(--success); }
   .exr-axis, .exr-tick { stroke: var(--line-strong); }
   .exr-tl { fill: var(--weak); }
-  .ex-detail-name { font-size: 22px; font-weight: 800; margin: var(--sp-1) var(--sp-1) var(--sp-3); }
-  .ex-back { height: 34px; padding: 0 var(--sp-4) 0 var(--sp-2); margin: 0 0 var(--sp-3); border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--card); font-size: 14px; font-weight: 600; }
+  .ex-detail-name { font-size: 22px; font-weight: 700; margin: var(--sp-1) var(--sp-1) var(--sp-3); }
+  .ex-back { height: 36px; padding: 0 var(--sp-4) 0 var(--sp-2); margin: 0 0 var(--sp-3); border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 14px; font-weight: 600; }
   .rm-stats { gap: var(--sp-3); margin: 0 0 var(--sp-3); }
   .rm-num { font-size: var(--fs-num); font-weight: 800; }
   .rm-cap { font-size: var(--fs-cap); }
-  .rm-seg { background: var(--seg-bg); border-radius: var(--r-pill); padding: 3px; margin-bottom: var(--sp-3); }
-  .rm-seg button { font-size: 13px; padding: 6px 0; border-radius: var(--r-pill); }
-  .rm-seg button.active { background: var(--seg-thumb); color: var(--text); font-weight: 700; box-shadow: 0 1px 2px rgba(0,0,0,0.18); }
+  .rm-seg { background: var(--seg-bg); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 4px; margin-bottom: var(--sp-3); }
+  .rm-seg button { font-size: 13px; padding: 6px 0; border-radius: var(--r-pill); color: var(--sub); font-weight: 600; }
+  .rm-seg button.active { background: var(--seg-thumb); color: var(--accent-text); font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,0.16); }
   .rm-note { font-size: var(--fs-cap); }
   .rmt-row { border-bottom: 1px solid var(--line); padding: var(--sp-2) 0; }
   .chart-wrap { margin: var(--sp-3) auto var(--sp-1); }
 
-  /* ---------- 体重：大きなグラフ（約 320px、横幅いっぱい寄り）＋グラフ下の凡例 ---------- */
+  /* ---------- 体重：大きなグラフ＋グラフ下の凡例 ---------- */
   .chart-wrap.weight-chart { height: 320px; margin: var(--sp-3) calc(-1 * var(--sp-4) + 4px) var(--sp-1); }
   .weight-legend { justify-content: center; gap: var(--sp-1) var(--sp-4); margin: var(--sp-2) 0 0; padding-top: var(--sp-3); border-top: 1px solid var(--line); }
   .weight-legend-item { font-size: var(--fs-cap); color: var(--sub); gap: 6px; }
-  .weight-legend-item svg { width: 20px; height: 10px; }
+  .weight-legend-item svg { width: 26px; height: 10px; }
   .goal-form { gap: var(--sp-3); }
   .goal-field label { font-size: var(--fs-cap); font-weight: 600; color: var(--sub); margin-bottom: 6px; }
   .goal-field input {
     height: 44px; padding: 0 var(--sp-3); font-size: 16px; font-variant-numeric: tabular-nums;
-    border: 1px solid var(--line-strong); border-radius: var(--r-field); background: var(--surface-alt);
+    border: 1px solid var(--line-strong); border-radius: var(--r-tile); background: var(--surface-alt); color: var(--text);
   }
-  .goal-field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .goal-field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
   .pace-row { padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
   .pace-row .pace-label { font-size: 13px; color: var(--sub); }
   .pace-row .pace-value { font-size: 15px; font-weight: 700; }
   .status-badge { border-radius: var(--r-pill); padding: 3px 10px; font-size: var(--fs-cap); }
   .status-badge.neutral { background: var(--surface-alt); }
 
-  /* 一覧（体重など）：タイトルは太く、補足は小さく */
+  /* 一覧（体重など） */
   .list-item { padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
   .li-item { font-size: 15px; font-weight: 600; }
   .li-meta { font-size: var(--fs-cap); color: var(--sub); }
@@ -2282,7 +2355,7 @@
   .meal-bars .bar-row:last-child { margin-bottom: 0; }
   .meal-items { margin-top: var(--sp-3); padding-top: var(--sp-2); border-top: 1px solid var(--line); }
   .meal-item-row { font-size: 14px; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); }
-  .meal-item-row .mi-time { font-size: var(--fs-cap); color: var(--sub); font-variant-numeric: tabular-nums; }
+  .meal-item-row .mi-time { font-size: var(--fs-cap); color: var(--sub); }
   .meal-note, .meal-empty { font-size: var(--fs-cap); }
   .meal-thumb { border-radius: var(--r-chip) !important; }
 
@@ -2292,15 +2365,15 @@
   .photo-empty-stage svg { width: 32px; height: 32px; opacity: 0.8; }
   .photo-overlay { padding: 32px var(--sp-3) var(--sp-3); }
   .photo-overlay-date { font-size: 15px; font-weight: 700; }
-  .photo-overlay-weight { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .photo-overlay-weight { font-size: 13px; font-weight: 600; }
   .photo-weight-row { margin-top: var(--sp-3); }
   .photo-weight-row .photo-weight-value { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .photo-hint { font-size: var(--fs-cap); color: var(--sub); margin-top: var(--sp-2); line-height: 1.6; }
   .photo-actions { gap: var(--sp-2); margin-top: var(--sp-3); }
-  /* 主なボタン（追加・比べるのをやめる）は全幅の落ち着いたピル。副ボタンはくぼみ色のピル */
+  /* 主なボタン（追加など）はオレンジの塗り＋濃い文字、副ボタンはくぼみ色 */
   .photo-btn {
-    flex: 1 1 100%; min-height: 44px; padding: 10px var(--sp-4); border-radius: var(--r-pill);
-    background: var(--accent-soft); color: var(--accent); border: none; box-shadow: none;
+    flex: 1 1 100%; min-height: 44px; padding: 10px var(--sp-4); border-radius: var(--r-tile);
+    background: var(--accent); color: var(--on-accent); border: none; box-shadow: none;
     font-size: 15px; font-weight: 700; letter-spacing: 0.02em;
   }
   .photo-btn.secondary { flex: 1 1 calc(50% - 8px); background: var(--surface-alt); color: var(--text); border: none; font-weight: 600; }
@@ -2310,7 +2383,7 @@
   .photo-compare { gap: var(--sp-2); }
   .photo-compare-cap { font-size: 11px; margin-top: var(--sp-1); }
 
-  /* ---------- タブバー：現行と同じ浮いた角丸バー。選択中は試作のシンプルな強調色（背景なし） ---------- */
+  /* ---------- タブバー：浮いたピル型。選択中はアイコンとラベルの色だけ（下地なし） ---------- */
   .tabbar {
     left: calc(12px + var(--safe-l));
     right: calc(12px + var(--safe-r));
@@ -2322,41 +2395,74 @@
     -webkit-backdrop-filter: saturate(160%) blur(18px);
     backdrop-filter: saturate(160%) blur(18px);
     border: 1px solid var(--tabbar-border);
-    border-radius: 30px;
+    border-radius: var(--r-tabbar);
     box-shadow: var(--shadow-float);
     padding: 6px;
     overflow: hidden;
   }
+  /* キーボード表示中・入力フォーカス中は隠す（家計簿・単語帳と同じ）。#app の下余白は変えない */
+  .tabbar.is-hidden { display: none; }
   .tab-btn {
     min-height: 52px;
     padding: 6px 2px;
     gap: 3px;
-    border-radius: 24px;
+    border-radius: 22px;
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 0.04em;
     color: var(--sub);
     background: none;
   }
-  .tab-btn .icon svg { width: 21px; height: 21px; stroke-width: 2; }
-  .tab-btn.active { color: var(--accent); background: none; font-weight: 700; }
+  .tab-btn .icon svg { width: 22px; height: 22px; stroke-width: 1.9; }
+  .tab-btn.active { color: var(--accent-text); background: none; font-weight: 700; }
   .tab-btn.active .icon svg { stroke-width: 2.2; }
   .toast { bottom: calc(var(--nav-h) + var(--safe-b) + 8px); border-radius: var(--r-pill); }
 
   /* ---------- 設定シート・原文シート：上角丸＋つまみ ---------- */
   .modal-box {
-    background: var(--card); border-radius: var(--r-card) var(--r-card) 0 0; border: 1px solid var(--line); border-bottom: none;
+    background: var(--card); border-radius: 24px 24px 0 0; border: 1px solid var(--line); border-bottom: none;
     padding: var(--sp-2) var(--sp-4) calc(var(--sp-4) + var(--safe-b)); box-shadow: var(--shadow-float);
   }
   .modal-box::before { content: ""; display: block; width: 36px; height: 5px; border-radius: var(--r-pill); background: var(--line-strong); margin: 0 auto var(--sp-3); }
   .modal-box h4 { font-size: 17px; font-weight: 700; color: var(--text); margin: 0 0 var(--sp-4); }
   .modal-box p { font-size: 14px; }
-  .modal-box .section-title { margin-bottom: var(--sp-1); }
-  .theme-option-list { background: var(--surface-alt); border-radius: var(--r-tile); padding: 0 var(--sp-3); }
-  .theme-option { min-height: 48px; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .modal-box .section-title { margin-bottom: var(--sp-2); }
+  /* 外観：1 つの丸い枠の中の選択ピル（セグメント）。チェックの列はやめる */
+  .theme-option-list {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px;
+    background: var(--seg-bg); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 4px;
+  }
+  .theme-option {
+    min-width: 0; min-height: 40px; padding: 0 6px; gap: 6px;
+    justify-content: center; text-align: center;
+    border: none; border-bottom: none; border-radius: var(--r-pill);
+    background: transparent; color: var(--sub); font-size: 14px; font-weight: 600;
+  }
+  .theme-option-label { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .theme-option-icon { width: 18px; height: 18px; color: inherit; }
+  .theme-option-icon svg { width: 16px; height: 16px; }
+  .theme-option-check { display: none; }
+  .theme-option.active { background: var(--seg-thumb); color: var(--accent-text); font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,0.16); }
+  .theme-option.active .theme-option-icon { color: inherit; }
   .settings-note { margin-top: var(--sp-5); padding-top: 0; border-top: none; }
   .settings-note p { font-size: 13px; color: var(--sub); }
-  .modal-close-btn { height: 48px; margin-top: var(--sp-5); border: none; border-radius: var(--r-pill); background: var(--surface-alt); color: var(--text); font-size: 15px; font-weight: 700; letter-spacing: 0.04em; }
+  /* 閉じる：短いピル（全面の太いボタンにしない） */
+  .modal-close-btn {
+    display: block; width: auto; min-width: 120px; height: 44px; margin: var(--sp-5) auto 0; padding: 0 var(--sp-6);
+    border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--surface-alt); color: var(--text);
+    font-size: 15px; font-weight: 600; letter-spacing: 0.04em;
+  }
+
+  /* ---------- 動き：押し込み 0.97・色の短い transition。prefers-reduced-motion を尊重 ---------- */
+  button, .record-seg-btn, .part-chip-btn, .theme-option, .tab-btn, .exr {
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .14s var(--ease);
+  }
+  button:active, .exr:active { transform: scale(0.97); }
+  button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    button:active, .exr:active { transform: none; }
+    .status-bar-fill { transition: none; }
+  }
 
   @media (max-width: 359px) {
     .stat-box .stat-value { font-size: 20px; }
@@ -2364,7 +2470,8 @@
     .exr-val { font-size: 24px; }
     .rm-num { font-size: 26px; }
     .cal-title { font-size: 16px; }
-    header.topbar .title { font-size: 16px; }
+    #partChips .part-chip-btn { font-size: 13px; letter-spacing: 0; }
+    .theme-option { font-size: 13px; gap: 4px; padding: 0 4px; }
   }
 
 </style>
@@ -2372,22 +2479,35 @@
 <body>
 <div id="app">
   <header class="topbar">
-    <button class="reload-btn" id="reloadBtn" aria-label="再読み込み" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-    </button>
     <div class="title-wrap"><span class="title">筋トレ記録まとめ</span><span class="title-cap" aria-hidden="true">WORKOUT LOG</span></div>
-    <button class="settings-btn" id="settingsBtn" aria-label="設定" type="button" aria-pressed="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-    </button>
+    <div class="hdr-actions">
+      <button class="reload-btn" id="reloadBtn" aria-label="再読み込み" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+      </button>
+      <button class="settings-btn" id="settingsBtn" aria-label="設定" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
   </header>
 
   <main>
     <div class="top-banner" id="topBanner"></div>
 
-    <div class="record-segment show" id="recordSegment">
-      <button class="record-seg-btn active" data-period="daily" type="button">日</button>
-      <button class="record-seg-btn" data-period="week" type="button">週</button>
-      <button class="record-seg-btn" data-period="month" type="button">月</button>
+    <!-- 上部の状況カード（記録タブ：日・週・月のどれでも先頭。内容は「今週」に固定） -->
+    <div class="card status-card show" id="statusCard" aria-live="polite">
+      <div class="stat-top">
+        <div class="stat-cell"><span class="num" id="statusWeekSets">0<small>セット</small></span><span class="lbl">今週のセット数</span></div>
+        <div class="stat-cell"><span class="num plain" id="statusWeekDiff">±0</span><span class="lbl">先週の同じ曜日まで比</span></div>
+      </div>
+      <div class="status-bar-track" id="statusBarTrack" role="progressbar" aria-label="先週の合計セット数に対する今週の割合" aria-valuemin="0" aria-valuenow="0"><div class="status-bar-fill" id="statusBarFill"></div></div>
+      <div class="stat-note" id="statusNote"></div>
+      <div class="stat-meta" id="statusMeta"></div>
+    </div>
+
+    <div class="record-segment record-tiles show" id="recordSegment">
+      <button class="record-seg-btn active" data-period="daily" type="button"><span class="tile-main">日</span><span class="rest" id="tileSubDaily"></span></button>
+      <button class="record-seg-btn" data-period="week" type="button"><span class="tile-main">週</span><span class="rest" id="tileSubWeek"></span></button>
+      <button class="record-seg-btn" data-period="month" type="button"><span class="tile-main">月</span><span class="rest" id="tileSubMonth"></span></button>
     </div>
 
     <!-- 体重・写真タブの切り替え（中身は既存の体重／写真画面） -->
@@ -2469,7 +2589,7 @@
     <section class="screen" id="screen-exercise">
       <div class="card" id="exPartCard">
         <div class="section-title">部位で絞り込む</div>
-        <div class="chip-row-scroll" id="partChips"></div>
+        <div class="part-tiles" id="partChips" role="group" aria-label="部位"></div>
       </div>
       <div class="card exr-card" id="exListCard">
         <div id="equipList"></div>
@@ -2556,12 +2676,12 @@
 (function () {
   "use strict";
 
-  var APP_VERSION = "v2026.12.02a";
+  var APP_VERSION = "v2026.12.02b";
   var STRENGTH_PARTS = ["胸", "背中", "肩", "二頭", "三頭", "脚", "腹筋"];
   var PART_DISPLAY_ORDER = ["胸", "背中", "肩", "二頭", "三頭", "脚", "腹筋", "有酸素"];
-  // 部位ごとの色分けはやめ、すべてアクセントの青に統一（バー・月カレンダーの点・種目カードの線など）。
-  // 部位チップ自体は CSS（.part-chip / .part-chip-btn / .sess-chip.part）で「通常はグレー・選択中は青」
-  var PART_ACCENT = "#0A84FF";
+  // 部位ごとの色分けはやめ、すべてアクセント（--accent、オレンジ）に統一（バー・月カレンダーの点・種目カードの線など）。
+  // 文字列の中で使うので CSS 変数のまま渡す（外観を切り替えても追従する）。部位チップは CSS で「通常はグレー・選択中はオレンジ」
+  var PART_ACCENT = "var(--accent)";
   var PART_COLORS = {
     "胸": PART_ACCENT,
     "背中": PART_ACCENT,
@@ -2682,7 +2802,7 @@
   function updateThemeMeta() {
     var dark = isDarkActive();
     var tc = document.querySelector('meta[name="theme-color"]');
-    if (tc) tc.setAttribute("content", dark ? "#111316" : "#F3F4F6");
+    if (tc) tc.setAttribute("content", dark ? "#151210" : "#F7F3F0");
     var sb = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
     if (sb) sb.setAttribute("content", dark ? "black-translucent" : "default");
     document.documentElement.style.colorScheme = dark ? "dark" : "light";
@@ -2698,8 +2818,18 @@
     return {
       text: cs.getPropertyValue("--text").trim() || "#333",
       sub: cs.getPropertyValue("--sub").trim() || "#888",
-      grid: cs.getPropertyValue("--chart-grid").trim() || cs.getPropertyValue("--border").trim() || "#eee"
+      grid: cs.getPropertyValue("--chart-grid").trim() || cs.getPropertyValue("--border").trim() || "#eee",
+      accent: cs.getPropertyValue("--accent").trim() || "#FF8A5B",
+      line: cs.getPropertyValue("--chart-line").trim() || cs.getPropertyValue("--accent").trim() || "#FF8A5B",
+      line2: cs.getPropertyValue("--chart-line-2").trim() || "#FFB89C",
+      card: cs.getPropertyValue("--card").trim() || "#ffffff"
     };
+  }
+  // "#RRGGBB" → "rgba(r,g,b,a)"（グラフの淡い棒などに使う）
+  function hexAlpha(hex, a) {
+    var h = String(hex || "").replace("#", "");
+    if (h.length !== 6) return hex;
+    return "rgba(" + parseInt(h.slice(0, 2), 16) + "," + parseInt(h.slice(2, 4), 16) + "," + parseInt(h.slice(4, 6), 16) + "," + a + ")";
   }
   function applyThemePref(pref) {
     try { localStorage.setItem(THEME_KEY, pref); } catch (e) {}
@@ -4357,11 +4487,11 @@
       data: { labels: pts.map(function (d) { return formatShortDate(d.date); }), datasets: [{
         label: "推定1RM",
         data: pts.map(function (d) { return Math.round(d.rm * 10) / 10; }),
-        borderColor: "#0A84FF", backgroundColor: "#0A84FF",
+        borderColor: tcol.line, backgroundColor: tcol.line,
         spanGaps: true, tension: 0.25,
         pointRadius: pts.map(function (d) { return d.pr ? 5 : 3; }),
-        pointBackgroundColor: "#0A84FF",
-        pointBorderColor: pts.map(function (d) { return d.pr ? "#ffffff" : "#0A84FF"; }),
+        pointBackgroundColor: tcol.line,
+        pointBorderColor: pts.map(function (d) { return d.pr ? tcol.card : tcol.line; }),
         pointBorderWidth: pts.map(function (d) { return d.pr ? 1.5 : 0; })
       }] },
       options: {
@@ -4393,7 +4523,7 @@
       data: { labels: weeks.map(function (w) { return formatShortDate(w.key); }), datasets: [{
         label: "ボリューム",
         data: weeks.map(function (w) { return Math.round(w.vol); }),
-        backgroundColor: weeks.map(function (w) { return w.cur ? "rgba(10,132,255,0.45)" : "#0A84FF"; }),
+        backgroundColor: weeks.map(function (w) { return w.cur ? hexAlpha(tcol.line, 0.45) : tcol.line; }),
         borderRadius: 4, maxBarThickness: 22
       }] },
       options: {
@@ -4428,7 +4558,7 @@
       data: { labels: ["60%未満", "60%台", "70%台", "80%台", "90%以上"], datasets: [{
         label: "セット数",
         data: zones,
-        backgroundColor: "#0A84FF", borderRadius: 4, maxBarThickness: 34
+        backgroundColor: tcol.line, borderRadius: 4, maxBarThickness: 34
       }] },
       options: {
         responsive: true, maintainAspectRatio: false,
@@ -4461,8 +4591,8 @@
         data: { labels: labels, datasets: [{
           label: "分",
           data: minutesData,
-          borderColor: "#0A84FF",
-          backgroundColor: "#0A84FF",
+          borderColor: tcol.line,
+          backgroundColor: tcol.line,
           spanGaps: true,
           tension: 0.25
         }] },
@@ -4497,12 +4627,12 @@
         data: { labels: labels, datasets: [{
           label: isT ? "合計時間" : "合計回数",
           data: totalData,
-          borderColor: "#0A84FF", backgroundColor: "#0A84FF",
+          borderColor: tcol.line, backgroundColor: tcol.line,
           spanGaps: true, tension: 0.25, cubicInterpolationMode: "monotone"
         }, {
           label: isT ? "最長" : "1セット最大",
           data: maxData,
-          borderColor: "#64B5F6", backgroundColor: "#64B5F6",
+          borderColor: tcol.line2, backgroundColor: tcol.line2,
           borderDash: [4, 3], spanGaps: true, tension: 0.25, cubicInterpolationMode: "monotone",
           hideValueLabel: true
         }] },
@@ -4537,15 +4667,15 @@
         }
       });
     });
-    // 系列は青系の濃淡だけで区別（総回数は淡い青の破線）
+    // 系列はオレンジ系の濃淡だけで区別（主系列は --chart-line、総回数は淡いオレンジの破線）
     var typeColors = {
-      "片手": "#0A84FF",
-      "片側": "#3D9BFF",
-      "合計": "#0A84FF",
-      "不明": "#8FB8E0",
-      "合計(両手)": "#3D9BFF",
-      "マシン": "#1E6FD9",
-      "バー": "#5AA9FF"
+      "片手": tcol.line,
+      "片側": "#FFA583",
+      "合計": tcol.line,
+      "不明": "#C9A898",
+      "合計(両手)": "#FFA583",
+      "マシン": "#E0602B",
+      "バー": "#FFB89C"
     };
     var datasets = [];
     seriesKeys.forEach(function (key) {
@@ -4563,8 +4693,8 @@
           });
           return max;
         }),
-        borderColor: typeColors[key] || "#0A84FF",
-        backgroundColor: typeColors[key] || "#0A84FF",
+        borderColor: typeColors[key] || tcol.line,
+        backgroundColor: typeColors[key] || tcol.line,
         spanGaps: true,
         tension: 0.25,
         yAxisID: "yWeight"
@@ -4579,8 +4709,8 @@
         list.forEach(function (e) { if (e.reps) e.reps.forEach(function (r) { total += r; }); });
         return total;
       }),
-      borderColor: "#64B5F6",
-      backgroundColor: "#64B5F6",
+      borderColor: tcol.line2,
+      backgroundColor: tcol.line2,
       borderDash: [4, 3],
       spanGaps: true,
       tension: 0.25,
@@ -4628,8 +4758,8 @@
       data: { labels: labels, datasets: [{
         label: "負荷量(kg)",
         data: data,
-        backgroundColor: "#0A84FF",
-        borderColor: "#0A84FF",
+        backgroundColor: tcol.line,
+        borderColor: tcol.line,
         borderRadius: 4,
         maxBarThickness: 28
       }] },
@@ -4712,6 +4842,23 @@
     if (v == null) return "—";
     return (v >= 0 ? "+" : "") + v + "kg/週";
   }
+  // 体重タブの状況カード：下の目標カードにあったタイルと同じ値・同じ計算（computeGoalStats）を先頭に移したもの
+  function weightStatusHtml(bwAll) {
+    var stats = computeGoalStats(bwAll);
+    var html = '<div class="card status-card show" id="weightStatusCard"><div class="section-title">目標までの進捗</div>';
+    html += '<div class="status-grid">';
+    html += '<div class="stat-cell"><span class="lbl">現在(最新 ' + formatShortDate(stats.latest.date) + ')</span><span class="num stat-value">' + formatWeight(stats.latest.kg) + "kg</span></div>";
+    html += '<div class="stat-cell"><span class="lbl">直近7日間平均</span><span class="num stat-value plain">' + stats.avg7 + "kg</span></div>";
+    var diff = Math.round((stats.goalWeight - stats.latest.kg) * 10) / 10;
+    html += '<div class="stat-cell"><span class="lbl">目標まで</span><span class="num stat-value plain' + (diff === 0 ? " txt" : "") + '">' + (diff === 0 ? "達成" : ((diff > 0 ? "+" : "") + diff + "kg")) + "</span></div>";
+    var remainLabel = "目標日未設定";
+    if (stats.goalDate) {
+      remainLabel = stats.daysRemaining > 0 ? stats.daysRemaining + "日" : (stats.daysRemaining === 0 ? "本日" : "期限超過");
+    }
+    html += '<div class="stat-cell"><span class="lbl">目標日まで</span><span class="num stat-value plain' + (stats.goalDate && stats.daysRemaining > 0 ? "" : " txt") + '">' + remainLabel + "</span></div>";
+    html += "</div></div>";
+    return html;
+  }
   function goalSectionHtml(bwAll) {
     var stats = computeGoalStats(bwAll);
     var html = '<div class="card">';
@@ -4719,21 +4866,7 @@
     html += '<div class="goal-form">';
     html += '<div class="goal-field"><label for="goalWeightInput">目標体重(kg)</label><input type="number" inputmode="decimal" id="goalWeightInput" step="0.1" min="30" max="200" value="' + stats.goalWeight + '"></div>';
     html += '<div class="goal-field"><label for="goalDateInput">目標日</label><input type="date" id="goalDateInput" value="' + escapeHtml(stats.goalDate) + '"></div>';
-    html += "</div></div>";
-
-    html += '<div class="card"><div class="section-title">目標までの進捗</div>';
-    html += '<div class="stat-grid">';
-    html += '<div class="stat-box"><div class="stat-label">現在(最新 ' + formatShortDate(stats.latest.date) + ')</div><div class="stat-value">' + formatWeight(stats.latest.kg) + "kg</div></div>";
-    html += '<div class="stat-box"><div class="stat-label">直近7日間平均</div><div class="stat-value">' + stats.avg7 + "kg</div></div>";
-    var diff = Math.round((stats.goalWeight - stats.latest.kg) * 10) / 10;
-    html += '<div class="stat-box"><div class="stat-label">目標まで</div><div class="stat-value">' + (diff === 0 ? "達成" : ((diff > 0 ? "+" : "") + diff + "kg")) + "</div></div>";
-    var remainLabel = "目標日未設定";
-    if (stats.goalDate) {
-      remainLabel = stats.daysRemaining > 0 ? stats.daysRemaining + "日" : (stats.daysRemaining === 0 ? "本日" : "期限超過");
-    }
-    html += '<div class="stat-box"><div class="stat-label">目標日まで</div><div class="stat-value">' + remainLabel + "</div></div>";
-    html += "</div>";
-
+    html += "</div>"; // 目標カード（入力欄）の下に、必要ペース・実際のペース・判定を続ける
     html += '<div style="margin-top:12px">';
     html += '<div class="pace-row"><span class="pace-label">必要ペース(週)</span><span class="pace-value">' + (stats.goalDate ? (stats.requiredPace != null ? formatPace(stats.requiredPace) : "期限超過") : "目標日を設定") + "</span></div>";
     html += '<div class="pace-row"><span class="pace-label">実際のペース(7日)</span><span class="pace-value">' + formatPace(stats.pace7) + "</span></div>";
@@ -4781,7 +4914,8 @@
     var change = latest.kg - first.kg;
     var changeStr = (change >= 0 ? "+" : "") + Math.round(change * 10) / 10 + "kg";
 
-    var html = '<div class="card weight-chart-card period-swipe-zone">';
+    var html = weightStatusHtml(bwAll);
+    html += '<div class="card weight-chart-card period-swipe-zone">';
     html += '<div class="record-segment weight-range-seg show" role="tablist" aria-label="体重グラフの期間">';
     WEIGHT_RANGE_ORDER.forEach(function (r) {
       var on = r === win.range;
@@ -4802,9 +4936,9 @@
     } else {
       html += '<div class="chart-wrap weight-chart"><canvas id="weightChartCanvas" role="img" aria-label="体重の推移グラフ"></canvas></div>';
       html += '<div class="weight-legend">';
-      html += '<span class="weight-legend-item"><svg viewBox="0 0 26 10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" style="stroke:#0A84FF" stroke-width="2"/><circle cx="13" cy="5" r="3" style="fill:#0A84FF"/></svg>体重(実測)</span>';
+      html += '<span class="weight-legend-item"><svg viewBox="0 0 26 10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" style="stroke:var(--chart-line)" stroke-width="2.5"/><circle cx="13" cy="5" r="3.2" style="fill:var(--chart-line)"/></svg>体重(実測)</span>';
       html += '<span class="weight-legend-item"><svg viewBox="0 0 26 10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" style="stroke:var(--w-ma)" stroke-width="2.5" stroke-linecap="round"/></svg>7日移動平均</span>';
-      html += '<span class="weight-legend-item"><svg viewBox="0 0 26 10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" style="stroke:var(--w-goal)" stroke-width="2" stroke-dasharray="5 3"/></svg>目標 ' + escapeHtml(formatWeight(state.goalWeight)) + "kg</span>";
+      html += '<span class="weight-legend-item"><svg viewBox="0 0 26 10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" style="stroke:var(--w-goal)" stroke-width="2" stroke-dasharray="3 3"/></svg>目標 ' + escapeHtml(formatWeight(state.goalWeight)) + "kg</span>";
       html += "</div>";
     }
     html += "</div>";
@@ -4881,18 +5015,20 @@
           {
             label: "体重(実測)",
             data: periodVals,
-            borderColor: "#0A84FF",
-            backgroundColor: "#0A84FF",
-            borderWidth: 2,
+            borderColor: tcol.line,
+            backgroundColor: tcol.line,
+            borderWidth: 2.5,
             spanGaps: true,
             tension: 0.3,
             order: 1,
             pointRadius: function (c) { return (c.dataIndex === minIdx || c.dataIndex === maxIdx) ? ptBig : ptR; },
-            // 最大・最小は上下の増減ではなく期間内の端点なので、青系（淡い青＋大きい点）で示す
+            // 最大・最小は上下の増減ではなく期間内の端点なので、同じオレンジ系（淡いオレンジ＋大きい点）で示す
             pointBackgroundColor: function (c) {
-              if (c.dataIndex === maxIdx || c.dataIndex === minIdx) return "#64B5F6";
-              return "#0A84FF";
+              if (c.dataIndex === maxIdx || c.dataIndex === minIdx) return tcol.line2;
+              return tcol.line;
             },
+            pointBorderColor: tcol.line,
+            pointBorderWidth: function (c) { return (c.dataIndex === maxIdx || c.dataIndex === minIdx) ? 2 : 0; },
             // 1週は全点に値、それより長い期間は最大・最小だけに値を出す（重なり防止）
             valueLabelFilter: dense ? function (i) { return i === minIdx || i === maxIdx; } : null,
             valueLabelOffset: ptBig + 5
@@ -4916,7 +5052,7 @@
             data: periodKeys.map(function () { return state.goalWeight; }),
             borderColor: goalColor,
             backgroundColor: goalColor,
-            borderDash: [6, 4],
+            borderDash: [4, 4],
             borderWidth: 2,
             pointRadius: 0,
             pointHoverRadius: 0,
@@ -5039,8 +5175,8 @@
     var avgKcal = kcalVals.length ? Math.round(kcalVals.reduce(function (s, v) { return s + v; }, 0) / kcalVals.length) : null;
     var avgProtein = proteinVals.length ? Math.round((proteinVals.reduce(function (s, v) { return s + v; }, 0) / proteinVals.length) * 10) / 10 : null;
 
-    html += '<div class="card"><div class="section-title">期間平均</div><div class="stat-grid">';
-    html += '<div class="stat-box"><div class="stat-label">平均kcal(' + kcalVals.length + "日分)</div><div class=\"stat-value\">" + (avgKcal != null ? avgKcal + "kcal" : "未記録") + "</div></div>";
+    html += '<div class="card meal-avg-card"><div class="section-title">期間平均</div><div class="stat-grid">';
+    html += '<div class="stat-box"><div class="stat-label">平均kcal(' + kcalVals.length + "日分)</div><div class=\"stat-value meal-kcal-val\">" + (avgKcal != null ? avgKcal + "kcal" : "未記録") + "</div></div>";
     html += '<div class="stat-box"><div class="stat-label">平均タンパク質(' + proteinVals.length + "日分)</div><div class=\"stat-value\">" + (avgProtein != null ? avgProtein + "g" : "未記録") + "</div></div>";
     html += "</div></div>";
 
@@ -5750,7 +5886,52 @@
   });
 
   // ---------- タブ制御 ----------
+  // ---------- 記録タブ：上部の状況カード（今週・月曜はじまり）と日／週／月タイルの補足 ----------
+  // 数字は週ビューの「合計セット数」と同じ集計（computeWeekData / computeDayData / computeMonthData）を使う。新しい集計は作らない。
+  // 先週との比較は「先週の月曜〜今日と同じ曜日まで」（週の序盤に必ず「少ない」と出ないように）。
+  function signedSets(n) { return (n > 0 ? "+" : (n < 0 ? "\u2212" : "\u00B1")) + Math.abs(n); }
+  function renderRecordStatus() {
+    var card = document.getElementById("statusCard");
+    if (!card) return;
+    var tKey = todayKey();
+    var tD = dkToDate(tKey);
+    var mon = mondayOf(tD);
+    var prevMon = addDays(mon, -7);
+    var loaded = !!(state.loaded && state.data);
+    var cur = loaded ? computeWeekData(mon) : null;
+    var weekSets = cur ? cur.totalSets : 0;
+    var prevFull = loaded ? computeWeekData(prevMon).totalSets : 0;
+    var dow = (tD.getDay() + 6) % 7; // 月曜=0 … 日曜=6
+    var prevToSame = 0;
+    if (loaded) for (var i = 0; i <= dow; i++) prevToSame += computeDayData(dateToKey(addDays(prevMon, i))).totalSets;
+    var diff = weekSets - prevToSame;
+    var hasPrev = loaded && (prevFull > 0 || prevToSame > 0);
+
+    document.getElementById("statusWeekSets").innerHTML = weekSets + "<small>セット</small>";
+    document.getElementById("statusWeekDiff").innerHTML = hasPrev ? signedSets(diff) + "<small>セット</small>" : "\u2014";
+    var track = document.getElementById("statusBarTrack");
+    var fill = document.getElementById("statusBarFill");
+    var pct = prevFull > 0 ? Math.round((weekSets / prevFull) * 100) : null;
+    track.style.display = pct == null ? "none" : "";
+    fill.style.width = (pct == null ? 0 : Math.min(100, pct)) + "%";
+    track.setAttribute("aria-valuenow", String(pct == null ? 0 : pct));
+    var note;
+    if (!loaded) note = "読み込み中…";
+    else if (!hasPrev) note = "先週の記録がありません";
+    else if (diff > 0) note = "先週の同じ曜日までより <b>" + diff + "セット</b>多い";
+    else if (diff < 0) note = "先週の同じ曜日までより <b>" + (-diff) + "セット</b>少ない";
+    else note = "先週と同じ";
+    if (pct != null) note += "（先週の合計の " + pct + "%）";
+    document.getElementById("statusNote").innerHTML = note;
+    document.getElementById("statusMeta").textContent = loaded ? "今週のトレーニング " + cur.trainedDaysCount + "日" : "";
+
+    var subD = document.getElementById("tileSubDaily"), subW = document.getElementById("tileSubWeek"), subM = document.getElementById("tileSubMonth");
+    if (subD) subD.textContent = loaded ? "今日" + computeDayData(tKey).totalSets + "セット" : "";
+    if (subW) subW.textContent = loaded ? "今週" + weekSets + "セット" : "";
+    if (subM) subM.textContent = loaded ? "今月" + computeMonthData(monthFromKey(tKey)).totalSets + "セット" : "";
+  }
   function renderCurrentTab() {
+    if (isRecordPeriodTab(state.currentTab)) renderRecordStatus();
     if (!state.loaded) return;
     if (state.currentTab === "daily") renderDailyTab();
     else if (state.currentTab === "day") renderDayTab();
@@ -5780,6 +5961,8 @@
     Array.prototype.forEach.call(document.querySelectorAll(".tab-btn"), function (b) {
       b.classList.toggle("active", b.getAttribute("data-screen") === (isRecord ? "record" : (isBody ? "body" : tab)));
     });
+    var statusEl = document.getElementById("statusCard");
+    if (statusEl) statusEl.classList.toggle("show", isRecord);
     var segEl = document.getElementById("recordSegment");
     if (segEl) {
       segEl.classList.toggle("show", isRecord);
@@ -6233,6 +6416,31 @@
     if (isFormTarget(e.target)) return;
     e.preventDefault();
   }, { passive: false });
+
+  // ---------- キーボード表示中・入力フォーカス中はタブバーを隠す（家計簿・単語帳と同じ）。#app の下余白は変えない ----------
+  var tabbarEl = document.querySelector("nav.tabbar");
+  function isTextEntry(el) {
+    if (!el || !el.tagName) return false;
+    var tag = el.tagName;
+    if (tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable) return true;
+    if (tag !== "INPUT") return false;
+    if (el.id === "dayDateInput") return false; // 日付ピッカー用の見えない入力（キーボードは出ない）
+    var t = (el.type || "text").toLowerCase();
+    return ["checkbox", "radio", "file", "button", "submit", "reset", "range", "color"].indexOf(t) === -1;
+  }
+  function keyboardLikelyOpen() {
+    var vv = window.visualViewport;
+    if (!vv) return false;
+    return (window.innerHeight - vv.height * vv.scale) > 120;
+  }
+  function updateTabbarVisibility() {
+    if (!tabbarEl) return;
+    var hide = isTextEntry(document.activeElement) || keyboardLikelyOpen();
+    tabbarEl.classList.toggle("is-hidden", hide);
+  }
+  document.addEventListener("focusin", updateTabbarVisibility);
+  document.addEventListener("focusout", function () { setTimeout(updateTabbarVisibility, 60); });
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", updateTabbarVisibility);
 
   // ---------- アプリ更新チェック ----------
   var RELOADED_VERSION_KEY = "kintore_reloaded_version";
