@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-03T00:54:53+09:00",
+ "source_mtime": "2026-12-03T01:00:51+09:00",
  "parts": [
   "胸",
   "背中",
@@ -9646,6 +9646,27 @@
      "load_reps": 6,
      "volume_kg": 270.0,
      "hands": null
+    },
+    {
+     "date": "2026-12-02",
+     "time": "01:00",
+     "exercise": "ラットプルダウン",
+     "part": "背中",
+     "weight_kg": 45.0,
+     "weight_type": "マシン",
+     "reps": [
+      7
+     ],
+     "sets": 1,
+     "unknown": [
+      "片手/合計の別"
+     ],
+     "note": null,
+     "raw": "01:00(12/3深夜・12/2分)ラットプルダウン 45kg×7(13セット目) /負荷量 45kg×7=315kg",
+     "load_kg": 45.0,
+     "load_reps": 7,
+     "volume_kg": 315.0,
+     "hands": null
     }
    ],
    "summary_only": null
@@ -11809,6 +11830,6 @@
    "note": null
   }
  },
- "content_hash": "a8fa39c3ca5d",
- "generated_at": "2026-12-03T00:55:42+09:00"
+ "content_hash": "1f872234d833",
+ "generated_at": "2026-12-03T01:02:18+09:00"
 }
