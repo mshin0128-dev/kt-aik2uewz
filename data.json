@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-03T00:19:32+09:00",
+ "source_mtime": "2026-12-03T00:22:09+09:00",
  "parts": [
   "胸",
   "背中",
@@ -9499,6 +9499,27 @@
      "load_reps": 9,
      "volume_kg": 180.0,
      "hands": null
+    },
+    {
+     "date": "2026-12-02",
+     "time": "00:22",
+     "exercise": "ライイングエクステンション",
+     "part": "三頭",
+     "weight_kg": 20.0,
+     "weight_type": "バー",
+     "reps": [
+      8
+     ],
+     "sets": 1,
+     "unknown": [
+      "片手/合計の別"
+     ],
+     "note": null,
+     "raw": "00:22(12/3深夜・12/2分)ライイングエクステンション 20kg(EZバー込み)×8(6セット目) /負荷量 20kg×8=160kg",
+     "load_kg": 20.0,
+     "load_reps": 8,
+     "volume_kg": 160.0,
+     "hands": null
     }
    ],
    "summary_only": null
@@ -11662,6 +11683,6 @@
    "note": null
   }
  },
- "content_hash": "f2e5a81b4ad2",
- "generated_at": "2026-12-03T00:21:01+09:00"
+ "content_hash": "e0d121f21a50",
+ "generated_at": "2026-12-03T00:23:37+09:00"
 }
