@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-02T12:53:00+09:00",
+ "source_mtime": "2026-12-02T16:03:32+09:00",
  "parts": [
   "胸",
   "背中",
@@ -11545,13 +11545,18 @@
    "note": null
   },
   "2026-12-02": {
-   "kcal": null,
+   "kcal": 1295,
    "kcal_range": null,
-   "protein": null,
-   "items": [],
+   "protein": 62.4,
+   "items": [
+    {
+     "time": "16:03",
+     "text": "生姜焼き200g(豚肉の部位・生か焼いた後の重さは未確認) 概算 約480kcal・P約34g/キャベツ75g 概算 約17kcal・P約1g/目玉焼き(卵3個) 概算 約270kcal・P約19g/ご飯336g 約528kcal・P約8.4g/マヨネーズ(量未確認・計算に含めず)"
+    }
+   ],
    "note": null
   }
  },
- "content_hash": "683bb7a951ec",
- "generated_at": "2026-12-02T12:54:30+09:00"
+ "content_hash": "2dbc9098da9f",
+ "generated_at": "2026-12-02T16:04:39+09:00"
 }
