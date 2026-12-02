@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-02T16:03:32+09:00",
+ "source_mtime": "2026-12-03T00:06:35+09:00",
  "parts": [
   "胸",
   "背中",
@@ -9398,6 +9398,26 @@
      "load_reps": null,
      "volume_kg": null,
      "hands": null
+    },
+    {
+     "date": "2026-12-02",
+     "time": "00:06",
+     "exercise": "ショルダープレス",
+     "part": "肩",
+     "weight_kg": 12.5,
+     "weight_type": "片手",
+     "reps": [
+      10
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "00:06(12/3深夜・12/2分)ショルダープレス 片手12.5kg×10(1セット目) /負荷量 25kg×10=250kg",
+     "load_kg": 25.0,
+     "load_reps": 10,
+     "volume_kg": 250.0,
+     "hands": "両手",
+     "total_kg": 25.0
     }
    ],
    "summary_only": null
@@ -11545,18 +11565,22 @@
    "note": null
   },
   "2026-12-02": {
-   "kcal": 1295,
+   "kcal": 2666,
    "kcal_range": null,
-   "protein": 62.4,
+   "protein": 104.9,
    "items": [
     {
      "time": "16:03",
      "text": "生姜焼き200g(豚肉の部位・生か焼いた後の重さは未確認) 概算 約480kcal・P約34g/キャベツ75g 概算 約17kcal・P約1g/目玉焼き(卵3個) 概算 約270kcal・P約19g/ご飯336g 約528kcal・P約8.4g/マヨネーズ(量未確認・計算に含めず)"
+    },
+    {
+     "time": "00:05",
+     "text": "(12/3深夜・12/2分)サバラーメン大(店・麺量・スープ量は未確認) 概算 約900kcal・P約35g/小ご飯2杯(1杯約150g想定・グラム数は未確認) 概算 約471kcal・P約7.5g"
     }
    ],
    "note": null
   }
  },
- "content_hash": "2dbc9098da9f",
- "generated_at": "2026-12-02T16:04:39+09:00"
+ "content_hash": "a1605201cd39",
+ "generated_at": "2026-12-03T00:07:18+09:00"
 }
