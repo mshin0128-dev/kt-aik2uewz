@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-03T20:05:20+09:00",
+ "source_mtime": "2026-12-03T20:38:17+09:00",
  "parts": [
   "胸",
   "背中",
@@ -9730,6 +9730,25 @@
      "load_reps": null,
      "volume_kg": null,
      "hands": null
+    },
+    {
+     "date": "2026-12-03",
+     "time": "20:38",
+     "exercise": "レッグレイズ",
+     "part": "腹筋",
+     "weight_kg": null,
+     "weight_type": "自重",
+     "reps": [
+      10
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "20:38 レッグレイズ 10回(1セット目)",
+     "load_kg": null,
+     "load_reps": null,
+     "volume_kg": null,
+     "hands": null
     }
    ],
    "summary_only": null
@@ -11905,6 +11924,6 @@
    "note": null
   }
  },
- "content_hash": "f53d3861248a",
- "generated_at": "2026-12-03T20:06:09+09:00"
+ "content_hash": "95b2f0a3204b",
+ "generated_at": "2026-12-03T20:38:47+09:00"
 }
