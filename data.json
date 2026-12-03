@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-03T19:37:19+09:00",
+ "source_mtime": "2026-12-03T20:05:20+09:00",
  "parts": [
   "胸",
   "背中",
@@ -9692,6 +9692,44 @@
      "load_reps": null,
      "volume_kg": null,
      "hands": null
+    },
+    {
+     "date": "2026-12-03",
+     "time": "20:05",
+     "exercise": "腹筋",
+     "part": "腹筋",
+     "weight_kg": null,
+     "weight_type": "自重",
+     "reps": [
+      20
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "20:05 腹筋 20回(2セット目)",
+     "load_kg": null,
+     "load_reps": null,
+     "volume_kg": null,
+     "hands": null
+    },
+    {
+     "date": "2026-12-03",
+     "time": "20:05",
+     "exercise": "腹筋",
+     "part": "腹筋",
+     "weight_kg": null,
+     "weight_type": "自重",
+     "reps": [
+      20
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "20:05 腹筋 20回(3セット目)",
+     "load_kg": null,
+     "load_reps": null,
+     "volume_kg": null,
+     "hands": null
     }
    ],
    "summary_only": null
@@ -11867,6 +11905,6 @@
    "note": null
   }
  },
- "content_hash": "5fb748c19bde",
- "generated_at": "2026-12-03T19:37:53+09:00"
+ "content_hash": "f53d3861248a",
+ "generated_at": "2026-12-03T20:06:09+09:00"
 }
