@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-04T18:13:41+09:00",
+ "source_mtime": "2026-12-04T18:21:27+09:00",
  "parts": [
   "胸",
   "背中",
@@ -9752,6 +9752,52 @@
     }
    ],
    "summary_only": null
+  },
+  {
+   "date": "2026-12-04",
+   "entries": [
+    {
+     "date": "2026-12-04",
+     "time": "18:21",
+     "exercise": "ショルダープレス",
+     "part": "肩",
+     "weight_kg": 10.0,
+     "weight_type": "片手",
+     "reps": [
+      15
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "18:21 ショルダープレス 片手10kg×15(1セット目) /負荷量 20kg×15=300kg",
+     "load_kg": 20.0,
+     "load_reps": 15,
+     "volume_kg": 300.0,
+     "hands": "両手",
+     "total_kg": 20.0
+    },
+    {
+     "date": "2026-12-04",
+     "time": "18:21",
+     "exercise": "ショルダープレス",
+     "part": "肩",
+     "weight_kg": 10.0,
+     "weight_type": "片手",
+     "reps": [
+      15
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "18:21 ショルダープレス 片手10kg×15(2セット目) /負荷量 20kg×15=300kg",
+     "load_kg": 20.0,
+     "load_reps": 15,
+     "volume_kg": 300.0,
+     "hands": "両手",
+     "total_kg": 20.0
+    }
+   ],
+   "summary_only": null
   }
  ],
  "bodyweight": [
@@ -11935,8 +11981,15 @@
     }
    ],
    "note": null
+  },
+  "2026-12-04": {
+   "kcal": null,
+   "kcal_range": null,
+   "protein": null,
+   "items": [],
+   "note": null
   }
  },
- "content_hash": "fdc63387baff",
- "generated_at": "2026-12-04T18:14:14+09:00"
+ "content_hash": "dcd51ba0ceb8",
+ "generated_at": "2026-12-04T18:22:51+09:00"
 }
