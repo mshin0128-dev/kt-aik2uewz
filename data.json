@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-03T23:01:47+09:00",
+ "source_mtime": "2026-12-04T18:13:41+09:00",
  "parts": [
   "胸",
   "背中",
@@ -11917,9 +11917,9 @@
    "note": null
   },
   "2026-12-03": {
-   "kcal": 1374,
+   "kcal": 2509,
    "kcal_range": null,
-   "protein": 65.3,
+   "protein": 105.7,
    "items": [
     {
      "time": "22:54",
@@ -11928,11 +11928,15 @@
     {
      "time": "23:01",
      "text": "牛乳400g 約244kcal・P約13.3g(12/3累計 概算 約809kcal・P約39.3g)"
+    },
+    {
+     "time": "12:00",
+     "text": "ごろ(12/4 18:13報告・12/3分・時刻は未確認)ウィンナー6本(1袋約100g相当想定・商品とグラム数は未確認) 概算 約320kcal・P約12g/卵焼き(卵3個) 概算 約270kcal・P約19g/キャベツ75g 概算 約17kcal・P約1g/ご飯336g 約528kcal・P約8.4g"
     }
    ],
    "note": null
   }
  },
- "content_hash": "acdb85d0c830",
- "generated_at": "2026-12-03T23:02:56+09:00"
+ "content_hash": "fdc63387baff",
+ "generated_at": "2026-12-04T18:14:14+09:00"
 }
