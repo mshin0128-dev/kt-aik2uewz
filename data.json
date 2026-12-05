@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-05T17:31:09+09:00",
+ "source_mtime": "2026-12-05T18:22:39+09:00",
  "parts": [
   "胸",
   "背中",
@@ -12020,13 +12020,22 @@
    "note": null
   },
   "2026-12-05": {
-   "kcal": null,
+   "kcal": 2056,
    "kcal_range": null,
-   "protein": null,
-   "items": [],
+   "protein": 70.6,
+   "items": [
+    {
+     "time": "18:22",
+     "text": "ご飯336g 約528kcal・P約8.4g/卵焼き(卵の数は未確認・計算に含めず)/ウィンナー6本(1袋約100g相当想定・商品とグラム数は未確認) 概算 約320kcal・P約12g/ブロッコリー136g 概算 約45kcal・P約5.4g"
+    },
+    {
+     "time": "18:22",
+     "text": "(追記)上の卵焼きは卵3個 概算 約270kcal・P約19g(18:22の食事合計 概算 約1163kcal・P約44.8g)(12/5累計 概算 約1163kcal・P約44.8g)"
+    }
+   ],
    "note": null
   }
  },
- "content_hash": "8ab95f4907d2",
- "generated_at": "2026-12-05T17:31:49+09:00"
+ "content_hash": "61f7a833b085",
+ "generated_at": "2026-12-05T18:23:17+09:00"
 }
