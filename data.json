@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-05T18:22:39+09:00",
+ "source_mtime": "2026-12-05T19:16:13+09:00",
  "parts": [
   "胸",
   "背中",
@@ -9818,6 +9818,31 @@
     }
    ],
    "summary_only": null
+  },
+  {
+   "date": "2026-12-05",
+   "entries": [
+    {
+     "date": "2026-12-05",
+     "time": "19:16",
+     "exercise": "アブローラー",
+     "part": "腹筋",
+     "weight_kg": null,
+     "weight_type": "自重",
+     "reps": [
+      10
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "19:16 アブローラー 10回(1セット目)",
+     "load_kg": null,
+     "load_reps": null,
+     "volume_kg": null,
+     "hands": null
+    }
+   ],
+   "summary_only": null
   }
  ],
  "bodyweight": [
@@ -12036,6 +12061,6 @@
    "note": null
   }
  },
- "content_hash": "61f7a833b085",
- "generated_at": "2026-12-05T18:23:17+09:00"
+ "content_hash": "bae19fdc3f07",
+ "generated_at": "2026-12-05T19:16:59+09:00"
 }
