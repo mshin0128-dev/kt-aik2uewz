@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-06T19:07:28+09:00",
+ "source_mtime": "2026-12-06T19:14:10+09:00",
  "parts": [
   "胸",
   "背中",
@@ -10003,6 +10003,27 @@
      "volume_kg": 320.0,
      "hands": "両手",
      "total_kg": 40.0
+    },
+    {
+     "date": "2026-12-06",
+     "time": "19:13",
+     "exercise": "ダンベルベンチプレス",
+     "part": "胸",
+     "weight_kg": 25.0,
+     "weight_type": "片手",
+     "reps": null,
+     "sets": null,
+     "unknown": [
+      "回数",
+      "セット数"
+     ],
+     "note": "回数・セット数不明",
+     "raw": "19:13 ダンベルベンチプレス 片手25kg 挑戦したが挙がらず(本人申告／セット数・負荷量には含めない)",
+     "load_kg": null,
+     "load_reps": null,
+     "volume_kg": null,
+     "hands": "両手",
+     "total_kg": 50.0
     }
    ],
    "summary_only": null
@@ -12249,6 +12270,6 @@
    "note": null
   }
  },
- "content_hash": "b8b0d5a1e386",
- "generated_at": "2026-12-06T19:08:25+09:00"
+ "content_hash": "06ff4769a6fa",
+ "generated_at": "2026-12-06T19:14:48+09:00"
 }
