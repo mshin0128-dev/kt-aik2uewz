@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-06T17:06:09+09:00",
+ "source_mtime": "2026-12-06T18:24:10+09:00",
  "parts": [
   "胸",
   "背中",
@@ -12131,13 +12131,18 @@
    "note": null
   },
   "2026-12-06": {
-   "kcal": null,
+   "kcal": 95,
    "kcal_range": null,
-   "protein": null,
-   "items": [],
+   "protein": 11,
+   "items": [
+    {
+     "time": "18:23",
+     "text": "オイコス1カップ(味・サイズ未確認、プレーン加糖123g基準) 概算 約95kcal・P約11g"
+    }
+   ],
    "note": null
   }
  },
- "content_hash": "884be77f5cb3",
- "generated_at": "2026-12-06T17:07:14+09:00"
+ "content_hash": "96c891098903",
+ "generated_at": "2026-12-06T18:25:39+09:00"
 }
