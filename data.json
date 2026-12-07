@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-07T13:05:55+09:00",
+ "source_mtime": "2026-12-07T14:25:26+09:00",
  "parts": [
   "胸",
   "背中",
@@ -12447,13 +12447,26 @@
    "note": null
   },
   "2026-12-07": {
-   "kcal": null,
+   "kcal": 2483,
    "kcal_range": null,
-   "protein": null,
-   "items": [],
+   "protein": 112,
+   "items": [
+    {
+     "time": "14:25",
+     "text": "マクドナルド ビッグマック 公式 524kcal・P26.1g"
+    },
+    {
+     "time": "14:25",
+     "text": "マクドナルド ダブルチーズバーガー 公式 459kcal・P26.4g"
+    },
+    {
+     "time": "14:25",
+     "text": "マクドナルド マックフライポテトL 公式 517kcal・P7.0g(12/7累計 1500kcal・P59.5g)"
+    }
+   ],
    "note": null
   }
  },
- "content_hash": "ad9dc09e8916",
- "generated_at": "2026-12-07T13:06:53+09:00"
+ "content_hash": "e846541a58ff",
+ "generated_at": "2026-12-07T14:26:05+09:00"
 }
