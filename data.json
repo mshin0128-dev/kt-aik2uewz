@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-08T11:57:33+09:00",
+ "source_mtime": "2026-12-09T15:18:40+09:00",
  "parts": [
   "胸",
   "背中",
@@ -12476,13 +12476,18 @@
    "note": null
   },
   "2026-12-08": {
-   "kcal": null,
+   "kcal": 1810,
    "kcal_range": null,
-   "protein": null,
-   "items": [],
+   "protein": 83,
+   "items": [
+    {
+     "time": "15:18",
+     "text": "夜・時刻未確認(12/9 15:18報告・12/8分)きらめき ラーメン並(味・トッピングは未確認、過去のラーメン並と同じ基準) 概算 約700kcal・P約28g/卵1個(味玉かゆで卵かは未確認) 概算 約80kcal・P約6g/餃子4個(1個約25g想定) 概算 約180kcal・P約8g/唐揚げ5個(1個約30g想定) 概算 約440kcal・P約36g/ポテトM(店は未確認、マクドナルドM相当で想定) 概算 約410kcal・P約5g"
+    }
+   ],
    "note": null
   }
  },
- "content_hash": "ebb863c54361",
- "generated_at": "2026-12-08T11:58:43+09:00"
+ "content_hash": "285d8742bd8e",
+ "generated_at": "2026-12-09T15:19:29+09:00"
 }
