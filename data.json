@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-09T18:20:30+09:00",
+ "source_mtime": "2026-12-10T20:20:40+09:00",
  "parts": [
   "胸",
   "背中",
@@ -10187,6 +10187,132 @@
     }
    ],
    "summary_only": null
+  },
+  {
+   "date": "2026-12-10",
+   "entries": [
+    {
+     "date": "2026-12-10",
+     "time": "20:06",
+     "exercise": "ダンベルベンチプレス",
+     "part": "胸",
+     "weight_kg": 15.0,
+     "weight_type": "片手",
+     "reps": [
+      10
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "20:06 ダンベルベンチプレス 片手15kg×10(1セット目) /負荷量 30kg×10=300kg",
+     "load_kg": 30.0,
+     "load_reps": 10,
+     "volume_kg": 300.0,
+     "hands": "両手",
+     "total_kg": 30.0
+    },
+    {
+     "date": "2026-12-10",
+     "time": "20:07",
+     "exercise": "ダンベルベンチプレス",
+     "part": "胸",
+     "weight_kg": 15.0,
+     "weight_type": "片手",
+     "reps": [
+      10
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "20:07 ダンベルベンチプレス 片手15kg×10(2セット目) /負荷量 30kg×10=300kg",
+     "load_kg": 30.0,
+     "load_reps": 10,
+     "volume_kg": 300.0,
+     "hands": "両手",
+     "total_kg": 30.0
+    },
+    {
+     "date": "2026-12-10",
+     "time": "20:10",
+     "exercise": "ダンベルベンチプレス",
+     "part": "胸",
+     "weight_kg": 20.0,
+     "weight_type": "片手",
+     "reps": [
+      10
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "20:10 ダンベルベンチプレス 片手20kg×10(3セット目) /負荷量 40kg×10=400kg",
+     "load_kg": 40.0,
+     "load_reps": 10,
+     "volume_kg": 400.0,
+     "hands": "両手",
+     "total_kg": 40.0
+    },
+    {
+     "date": "2026-12-10",
+     "time": "20:13",
+     "exercise": "ダンベルベンチプレス",
+     "part": "胸",
+     "weight_kg": 20.0,
+     "weight_type": "片手",
+     "reps": [
+      7
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "20:13 ダンベルベンチプレス 片手20kg×7(4セット目) /負荷量 40kg×7=280kg",
+     "load_kg": 40.0,
+     "load_reps": 7,
+     "volume_kg": 280.0,
+     "hands": "両手",
+     "total_kg": 40.0
+    },
+    {
+     "date": "2026-12-10",
+     "time": "20:17",
+     "exercise": "ダンベルベンチプレス",
+     "part": "胸",
+     "weight_kg": 22.5,
+     "weight_type": "片手",
+     "reps": [
+      6
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "20:17 ダンベルベンチプレス 片手22.5kg×6(5セット目) /負荷量 45kg×6=270kg",
+     "load_kg": 45.0,
+     "load_reps": 6,
+     "volume_kg": 270.0,
+     "hands": "両手",
+     "total_kg": 45.0
+    },
+    {
+     "date": "2026-12-10",
+     "time": "20:20",
+     "exercise": "ダンベルベンチプレス",
+     "part": "胸",
+     "weight_kg": 22.5,
+     "weight_type": "片手",
+     "reps": [
+      4
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "20:20 ダンベルベンチプレス 片手22.5kg×4(6セット目) /負荷量 45kg×4=180kg",
+     "load_kg": 45.0,
+     "load_reps": 4,
+     "volume_kg": 180.0,
+     "hands": "両手",
+     "total_kg": 45.0
+    }
+   ],
+   "summary_only": null
   }
  ],
  "bodyweight": [
@@ -10419,6 +10545,11 @@
    "date": "2026-12-09",
    "kg": 75.6,
    "raw": "- 18:20 体重 75.6kg"
+  },
+  {
+   "date": "2026-12-10",
+   "kg": 76.0,
+   "raw": "- 08:33 体重 76.0kg"
   }
  ],
  "exercises": [
@@ -12493,13 +12624,30 @@
    "note": null
   },
   "2026-12-09": {
-   "kcal": null,
+   "kcal": 750,
    "kcal_range": null,
-   "protein": null,
-   "items": [],
+   "protein": 37.5,
+   "items": [
+    {
+     "time": "11:24",
+     "text": "夜・時刻未確認(12/10 11:24報告・12/9分)一蘭ラーメン 概算 約500kcal・P約25g/替え玉1玉 概算 約170kcal・P約6g/卵1個(ゆで卵か半熟塩ゆで卵かは未確認) 概算 約80kcal・P約6.5g(12/5と同じ基準)"
+    }
+   ],
+   "note": null
+  },
+  "2026-12-10": {
+   "kcal": 1205,
+   "kcal_range": null,
+   "protein": 48,
+   "items": [
+    {
+     "time": "20:06",
+     "text": "昼ごろ・時刻未確認(20:06報告)来来亭 こってりラーメン並 概算 約750kcal・P約28g/チャーシュートッピング(枚数未確認・過去のチャーシュー追加と同じ基準) 概算 約200kcal・P約15g/小ごはん 概算 約250kcal・P約4g/のり 概算 約5kcal・P約1g"
+    }
+   ],
    "note": null
   }
  },
- "content_hash": "76fe3c69a9a9",
- "generated_at": "2026-12-09T18:21:28+09:00"
+ "content_hash": "591c918ae17e",
+ "generated_at": "2026-12-10T20:23:54+09:00"
 }
