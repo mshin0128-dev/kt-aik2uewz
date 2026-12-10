@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-10T21:06:01+09:00",
+ "source_mtime": "2026-12-10T21:07:32+09:00",
  "parts": [
   "胸",
   "背中",
@@ -10515,6 +10515,27 @@
      "load_reps": 6,
      "volume_kg": 210.0,
      "hands": null
+    },
+    {
+     "date": "2026-12-10",
+     "time": "21:07",
+     "exercise": "ケーブルアームカール",
+     "part": "二頭",
+     "weight_kg": 35.0,
+     "weight_type": "マシン",
+     "reps": [
+      6
+     ],
+     "sets": 1,
+     "unknown": [
+      "片手/合計の別"
+     ],
+     "note": null,
+     "raw": "21:07 ケーブルアームカール 35kg×6(3セット目) /負荷量 35kg×6=210kg",
+     "load_kg": 35.0,
+     "load_reps": 6,
+     "volume_kg": 210.0,
+     "hands": null
     }
    ],
    "summary_only": null
@@ -12853,6 +12874,6 @@
    "note": null
   }
  },
- "content_hash": "ff95108bd629",
- "generated_at": "2026-12-10T21:06:58+09:00"
+ "content_hash": "e2202d4053a2",
+ "generated_at": "2026-12-10T21:08:35+09:00"
 }
