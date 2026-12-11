@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-11T15:29:41+09:00",
+ "source_mtime": "2026-12-11T18:20:09+09:00",
  "parts": [
   "胸",
   "背中",
@@ -10602,6 +10602,25 @@
      "volume_kg": 200.0,
      "hands": "両手",
      "total_kg": 20.0
+    },
+    {
+     "date": "2026-12-11",
+     "time": "18:19",
+     "exercise": "腕立て伏せ",
+     "part": "胸",
+     "weight_kg": null,
+     "weight_type": "自重",
+     "reps": [
+      15
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "18:19 ダイヤモンドプッシュアップ 15回(1セット目)",
+     "load_kg": null,
+     "load_reps": null,
+     "volume_kg": null,
+     "hands": null
     }
    ],
    "summary_only": null
@@ -12973,6 +12992,6 @@
    "note": null
   }
  },
- "content_hash": "3c96dbca416b",
- "generated_at": "2026-12-11T15:30:42+09:00"
+ "content_hash": "ea5c461bea77",
+ "generated_at": "2026-12-11T18:20:47+09:00"
 }
