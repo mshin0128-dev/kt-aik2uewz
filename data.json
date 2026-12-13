@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-14T02:30:37+09:00",
+ "source_mtime": "2026-12-14T02:35:21+09:00",
  "parts": [
   "胸",
   "背中",
@@ -10852,6 +10852,27 @@
      "load_reps": 9,
      "volume_kg": 270.0,
      "hands": null
+    },
+    {
+     "date": "2026-12-13",
+     "time": "02:35",
+     "exercise": "EZバーカール",
+     "part": "二頭",
+     "weight_kg": 30.0,
+     "weight_type": "バー",
+     "reps": [
+      7
+     ],
+     "sets": 1,
+     "unknown": [
+      "片手/合計の別"
+     ],
+     "note": null,
+     "raw": "02:35(12/14深夜・12/13分)EZバーカール 30kg(EZバー込み)×7(3セット目) /負荷量 30kg×7=210kg",
+     "load_kg": 30.0,
+     "load_reps": 7,
+     "volume_kg": 210.0,
+     "hands": null
     }
    ],
    "summary_only": null
@@ -13253,6 +13274,6 @@
    "note": null
   }
  },
- "content_hash": "5290cb161416",
- "generated_at": "2026-12-14T02:31:43+09:00"
+ "content_hash": "3c7dba1ae9dd",
+ "generated_at": "2026-12-14T02:36:20+09:00"
 }
