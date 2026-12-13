@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-14T02:03:01+09:00",
+ "source_mtime": "2026-12-14T02:07:23+09:00",
  "parts": [
   "胸",
   "背中",
@@ -10707,6 +10707,26 @@
      "volume_kg": 100.0,
      "hands": "両手",
      "total_kg": 10.0
+    },
+    {
+     "date": "2026-12-13",
+     "time": "02:07",
+     "exercise": "サイドレイズ",
+     "part": "肩",
+     "weight_kg": 5.0,
+     "weight_type": "片手",
+     "reps": [
+      12
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "02:07(12/14深夜・12/13分)サイドレイズ 片手5kg×12(2セット目) /負荷量 10kg×12=120kg",
+     "load_kg": 10.0,
+     "load_reps": 12,
+     "volume_kg": 120.0,
+     "hands": "両手",
+     "total_kg": 10.0
     }
    ],
    "summary_only": null
@@ -13108,6 +13128,6 @@
    "note": null
   }
  },
- "content_hash": "b58197cc1e1c",
- "generated_at": "2026-12-14T02:03:52+09:00"
+ "content_hash": "48352b2c2fd2",
+ "generated_at": "2026-12-14T02:08:24+09:00"
 }
