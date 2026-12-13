@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-14T03:03:20+09:00",
+ "source_mtime": "2026-12-14T03:05:01+09:00",
  "parts": [
   "胸",
   "背中",
@@ -11018,6 +11018,27 @@
      "load_reps": 10,
      "volume_kg": 300.0,
      "hands": null
+    },
+    {
+     "date": "2026-12-13",
+     "time": "03:04",
+     "exercise": "ケーブルオーバーヘッドエクステンション",
+     "part": "三頭",
+     "weight_kg": 30.0,
+     "weight_type": "マシン",
+     "reps": [
+      8
+     ],
+     "sets": 1,
+     "unknown": [
+      "片手/合計の別"
+     ],
+     "note": null,
+     "raw": "03:04(12/14深夜・12/13分)ケーブルオーバーヘッドエクステンション 30kg×8(2セット目) /負荷量 30kg×8=240kg",
+     "load_kg": 30.0,
+     "load_reps": 8,
+     "volume_kg": 240.0,
+     "hands": null
     }
    ],
    "summary_only": null
@@ -13419,6 +13440,6 @@
    "note": null
   }
  },
- "content_hash": "ccb002bc8916",
- "generated_at": "2026-12-14T03:04:30+09:00"
+ "content_hash": "ce58ebb0a9b2",
+ "generated_at": "2026-12-14T03:06:02+09:00"
 }
