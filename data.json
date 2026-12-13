@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-14T02:07:23+09:00",
+ "source_mtime": "2026-12-14T02:26:15+09:00",
  "parts": [
   "胸",
   "背中",
@@ -10727,6 +10727,110 @@
      "volume_kg": 120.0,
      "hands": "両手",
      "total_kg": 10.0
+    },
+    {
+     "date": "2026-12-13",
+     "time": "02:13",
+     "exercise": "ライイングエクステンション",
+     "part": "三頭",
+     "weight_kg": 20.0,
+     "weight_type": "バー",
+     "reps": [
+      10
+     ],
+     "sets": 1,
+     "unknown": [
+      "片手/合計の別"
+     ],
+     "note": null,
+     "raw": "02:13(12/14深夜・12/13分)ライイングエクステンション 20kg(EZバー込み)×10(1セット目) /負荷量 20kg×10=200kg",
+     "load_kg": 20.0,
+     "load_reps": 10,
+     "volume_kg": 200.0,
+     "hands": null
+    },
+    {
+     "date": "2026-12-13",
+     "time": "02:18",
+     "exercise": "ライイングエクステンション",
+     "part": "三頭",
+     "weight_kg": 20.0,
+     "weight_type": "バー",
+     "reps": [
+      10
+     ],
+     "sets": 1,
+     "unknown": [
+      "片手/合計の別"
+     ],
+     "note": null,
+     "raw": "02:18(12/14深夜・12/13分)ライイングエクステンション 20kg(EZバー込み)×10(2セット目) /負荷量 20kg×10=200kg",
+     "load_kg": 20.0,
+     "load_reps": 10,
+     "volume_kg": 200.0,
+     "hands": null
+    },
+    {
+     "date": "2026-12-13",
+     "time": "02:21",
+     "exercise": "ライイングエクステンション",
+     "part": "三頭",
+     "weight_kg": 20.0,
+     "weight_type": "バー",
+     "reps": [
+      8
+     ],
+     "sets": 1,
+     "unknown": [
+      "片手/合計の別"
+     ],
+     "note": null,
+     "raw": "02:21(12/14深夜・12/13分)ライイングエクステンション 20kg(EZバー込み)×8(3セット目) /負荷量 20kg×8=160kg",
+     "load_kg": 20.0,
+     "load_reps": 8,
+     "volume_kg": 160.0,
+     "hands": null
+    },
+    {
+     "date": "2026-12-13",
+     "time": "02:25",
+     "exercise": "EZバーカール",
+     "part": "二頭",
+     "weight_kg": 30.0,
+     "weight_type": "バー",
+     "reps": [
+      8
+     ],
+     "sets": 1,
+     "unknown": [
+      "片手/合計の別"
+     ],
+     "note": null,
+     "raw": "02:25(12/14深夜・12/13分)EZバーカール 30kg(EZバー込み)×8(1セット目) /負荷量 30kg×8=240kg",
+     "load_kg": 30.0,
+     "load_reps": 8,
+     "volume_kg": 240.0,
+     "hands": null
+    },
+    {
+     "date": "2026-12-13",
+     "time": "02:26",
+     "exercise": "サイドレイズ",
+     "part": "肩",
+     "weight_kg": 5.0,
+     "weight_type": "片手",
+     "reps": [
+      10
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "02:26(12/14深夜・12/13分)サイドレイズ 片手5kg×10(3セット目) /負荷量 10kg×10=100kg",
+     "load_kg": 10.0,
+     "load_reps": 10,
+     "volume_kg": 100.0,
+     "hands": "両手",
+     "total_kg": 10.0
     }
    ],
    "summary_only": null
@@ -13128,6 +13232,6 @@
    "note": null
   }
  },
- "content_hash": "48352b2c2fd2",
- "generated_at": "2026-12-14T02:08:24+09:00"
+ "content_hash": "cfc0b389b13a",
+ "generated_at": "2026-12-14T02:26:48+09:00"
 }
