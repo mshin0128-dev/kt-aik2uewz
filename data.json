@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-17T14:36:05+09:00",
+ "source_mtime": "2026-12-17T14:39:17+09:00",
  "parts": [
   "胸",
   "背中",
@@ -11085,6 +11085,26 @@
      "volume_kg": 350.0,
      "hands": "両手",
      "total_kg": 35.0
+    },
+    {
+     "date": "2026-12-17",
+     "time": "14:39",
+     "exercise": "インクラインダンベルプレス",
+     "part": "胸",
+     "weight_kg": 17.5,
+     "weight_type": "片手",
+     "reps": [
+      8
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "14:39 インクラインダンベルプレス 片手17.5kg×8(3セット目) /負荷量 35kg×8=280kg",
+     "load_kg": 35.0,
+     "load_reps": 8,
+     "volume_kg": 280.0,
+     "hands": "両手",
+     "total_kg": 35.0
     }
    ],
    "summary_only": null
@@ -12588,9 +12608,9 @@
    "note": null
   },
   "2026-11-04": {
-   "kcal": 2179,
+   "kcal": 1941,
    "kcal_range": null,
-   "protein": 87.4,
+   "protein": 78.1,
    "items": [
     {
      "time": "09:32",
@@ -12660,9 +12680,9 @@
    "note": null
   },
   "2026-11-06": {
-   "kcal": 1100,
+   "kcal": 1957,
    "kcal_range": null,
-   "protein": 54,
+   "protein": 87.8,
    "items": [
     {
      "time": "15:37",
@@ -12679,14 +12699,30 @@
     {
      "time": "15:37",
      "text": "目玉焼き3個 約270kcal・P約19.5g(概算)"
+    },
+    {
+     "time": "05:01",
+     "text": "一蘭 ラーメン"
+    },
+    {
+     "time": "05:01",
+     "text": "替え玉1玉"
+    },
+    {
+     "time": "05:01",
+     "text": "卵1個"
+    },
+    {
+     "time": "05:01",
+     "text": "チャーシュー合計6枚 約1100kcal・P約54g(概算)"
     }
    ],
    "note": null
   },
   "2026-11-07": {
-   "kcal": 1100,
+   "kcal": 2931,
    "kcal_range": null,
-   "protein": 54,
+   "protein": 148.2,
    "items": [
     {
      "time": "20:15",
@@ -12711,6 +12747,22 @@
     {
      "time": "20:35",
      "text": "クレアチン5g(0kcal・P0g)"
+    },
+    {
+     "time": "02:00",
+     "text": "ごろ 一蘭 ラーメン"
+    },
+    {
+     "time": "02:00",
+     "text": "替え玉1玉"
+    },
+    {
+     "time": "02:00",
+     "text": "卵1個"
+    },
+    {
+     "time": "02:00",
+     "text": "チャーシュー合計6枚(本人申告:前回と同じメニュー、11/8深夜のため11/7分) 約1100kcal・P約54g(前回基準の概算)"
     }
    ],
    "note": null
@@ -12799,9 +12851,9 @@
    "note": null
   },
   "2026-11-13": {
-   "kcal": 1500,
+   "kcal": 2837,
    "kcal_range": null,
-   "protein": 88,
+   "protein": 144.9,
    "items": [
     {
      "time": "16:05",
@@ -12830,6 +12882,22 @@
     {
      "time": "16:05",
      "text": "無糖グラノーラ 40g 概算約190kcal・P約7.4g"
+    },
+    {
+     "time": "17:25",
+     "text": "時刻未確認(11/14 17:25報告・昨日の夜) 一蘭 ラーメン"
+    },
+    {
+     "time": "17:25",
+     "text": "替え玉1玉"
+    },
+    {
+     "time": "17:25",
+     "text": "卵2個"
+    },
+    {
+     "time": "17:25",
+     "text": "チャーシュー合計約15枚 概算約1500kcal・P約88g"
     }
    ],
    "note": null
@@ -13238,9 +13306,9 @@
    "note": null
   },
   "2026-11-29": {
-   "kcal": 1683,
+   "kcal": 2040,
    "kcal_range": null,
-   "protein": 66.4,
+   "protein": 78.5,
    "items": [
     {
      "time": "21:55",
@@ -13314,9 +13382,9 @@
    "note": null
   },
   "2026-12-03": {
-   "kcal": 2509,
+   "kcal": 1944,
    "kcal_range": null,
-   "protein": 105.7,
+   "protein": 79.7,
    "items": [
     {
      "time": "22:54",
@@ -13346,9 +13414,9 @@
    "note": null
   },
   "2026-12-05": {
-   "kcal": 4814,
+   "kcal": 2008,
    "kcal_range": null,
-   "protein": 201.4,
+   "protein": 93.3,
    "items": [
     {
      "time": "18:22",
@@ -13370,9 +13438,9 @@
    "note": null
   },
   "2026-12-06": {
-   "kcal": 3244,
+   "kcal": 2072,
    "kcal_range": null,
-   "protein": 122.2,
+   "protein": 78.6,
    "items": [
     {
      "time": "18:23",
@@ -13394,9 +13462,9 @@
    "note": null
   },
   "2026-12-07": {
-   "kcal": 3618,
+   "kcal": 2635,
    "kcal_range": null,
-   "protein": 156.5,
+   "protein": 104,
    "items": [
     {
      "time": "14:25",
@@ -13518,9 +13586,9 @@
    "note": null
   },
   "2026-12-15": {
-   "kcal": 3518,
+   "kcal": 2584,
    "kcal_range": null,
-   "protein": 137.2,
+   "protein": 106.1,
    "items": [
     {
      "time": "20:09",
@@ -13557,6 +13625,6 @@
    "note": null
   }
  },
- "content_hash": "cf263c9fcdf8",
- "generated_at": "2026-12-17T14:37:36+09:00"
+ "content_hash": "3c70a6f752e8",
+ "generated_at": "2026-12-17T14:40:07+09:00"
 }
