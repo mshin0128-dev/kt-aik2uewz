@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-17T14:46:09+09:00",
+ "source_mtime": "2026-12-17T14:48:28+09:00",
  "parts": [
   "胸",
   "背中",
@@ -11145,6 +11145,26 @@
      "volume_kg": 250.0,
      "hands": "両手",
      "total_kg": 25.0
+    },
+    {
+     "date": "2026-12-17",
+     "time": "14:48",
+     "exercise": "ダンベルフライ",
+     "part": "胸",
+     "weight_kg": 15.0,
+     "weight_type": "片手",
+     "reps": [
+      9
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "14:48 ダンベルフライ 片手15kg×9(1セット目) /負荷量 30kg×9=270kg",
+     "load_kg": 30.0,
+     "load_reps": 9,
+     "volume_kg": 270.0,
+     "hands": "両手",
+     "total_kg": 30.0
     }
    ],
    "summary_only": null
@@ -13665,6 +13685,6 @@
    "note": null
   }
  },
- "content_hash": "414198f52f79",
- "generated_at": "2026-12-17T14:46:42+09:00"
+ "content_hash": "08dfa111417d",
+ "generated_at": "2026-12-17T14:49:14+09:00"
 }
