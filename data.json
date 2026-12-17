@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-17T15:09:24+09:00",
+ "source_mtime": "2026-12-17T20:40:25+09:00",
  "parts": [
   "胸",
   "背中",
@@ -13841,13 +13841,18 @@
    "note": null
   },
   "2026-12-17": {
-   "kcal": null,
+   "kcal": 964,
    "kcal_range": null,
-   "protein": null,
-   "items": [],
+   "protein": 75.2,
+   "items": [
+    {
+     "time": "20:40",
+     "text": "(食べた時刻は未確認)ザバスプロテイン(P20g)2本 概算 約214kcal(107kcal/本想定・味未確認)・P40.0g/ローストチキンサラダパスタ kcal未確認・P15.2g/ナポリタン 750kcal・P20.0g"
+    }
+   ],
    "note": null
   }
  },
- "content_hash": "73fa69d2df67",
- "generated_at": "2026-12-17T15:10:14+09:00"
+ "content_hash": "e8130e4ab688",
+ "generated_at": "2026-12-17T20:41:48+09:00"
 }
