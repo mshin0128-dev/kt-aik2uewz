@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-17T11:27:43+09:00",
+ "source_mtime": "2026-12-17T14:34:59+09:00",
  "parts": [
   "胸",
   "背中",
@@ -11042,6 +11042,32 @@
     }
    ],
    "summary_only": null
+  },
+  {
+   "date": "2026-12-17",
+   "entries": [
+    {
+     "date": "2026-12-17",
+     "time": "14:34",
+     "exercise": "インクラインダンベルプレス",
+     "part": "胸",
+     "weight_kg": 17.5,
+     "weight_type": "片手",
+     "reps": [
+      10
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "14:34 インクラインダンベルプレス 片手17.5kg×10(1セット目) /負荷量 35kg×10=350kg",
+     "load_kg": 35.0,
+     "load_reps": 10,
+     "volume_kg": 350.0,
+     "hands": "両手",
+     "total_kg": 35.0
+    }
+   ],
+   "summary_only": null
   }
  ],
  "bodyweight": [
@@ -13511,6 +13537,6 @@
    "note": null
   }
  },
- "content_hash": "f4f79042505e",
- "generated_at": "2026-12-17T14:13:40+09:00"
+ "content_hash": "77872345412b",
+ "generated_at": "2026-12-17T14:36:04+09:00"
 }
