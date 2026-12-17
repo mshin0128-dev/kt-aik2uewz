@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-17T14:54:28+09:00",
+ "source_mtime": "2026-12-17T14:56:41+09:00",
  "parts": [
   "胸",
   "背中",
@@ -11205,6 +11205,27 @@
      "volume_kg": 270.0,
      "hands": "両手",
      "total_kg": 30.0
+    },
+    {
+     "date": "2026-12-17",
+     "time": "14:56",
+     "exercise": "プリーチャーカール",
+     "part": "二頭",
+     "weight_kg": 20.0,
+     "weight_type": "バー",
+     "reps": [
+      10
+     ],
+     "sets": 1,
+     "unknown": [
+      "片手/合計の別"
+     ],
+     "note": null,
+     "raw": "14:56 プリーチャーカール 20kg×10(1セット目・EZバー) /負荷量 20kg×10=200kg",
+     "load_kg": 20.0,
+     "load_reps": 10,
+     "volume_kg": 200.0,
+     "hands": null
     }
    ],
    "summary_only": null
@@ -13725,6 +13746,6 @@
    "note": null
   }
  },
- "content_hash": "ea1a994a86ff",
- "generated_at": "2026-12-17T14:55:47+09:00"
+ "content_hash": "0880b9557d7b",
+ "generated_at": "2026-12-17T14:57:19+09:00"
 }
