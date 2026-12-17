@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-17T15:01:19+09:00",
+ "source_mtime": "2026-12-17T15:04:59+09:00",
  "parts": [
   "胸",
   "背中",
@@ -11268,6 +11268,26 @@
      "load_reps": 7,
      "volume_kg": 175.0,
      "hands": null
+    },
+    {
+     "date": "2026-12-17",
+     "time": "15:04",
+     "exercise": "インクラインダンベルカール",
+     "part": "二頭",
+     "weight_kg": 10.0,
+     "weight_type": "片手",
+     "reps": [
+      8
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "15:04 インクラインダンベルカール 片手10kg×8(1セット目) /負荷量 20kg×8=160kg",
+     "load_kg": 20.0,
+     "load_reps": 8,
+     "volume_kg": 160.0,
+     "hands": "両手",
+     "total_kg": 20.0
     }
    ],
    "summary_only": null
@@ -13788,6 +13808,6 @@
    "note": null
   }
  },
- "content_hash": "f640df916822",
- "generated_at": "2026-12-17T15:02:42+09:00"
+ "content_hash": "bcb1dcea9fb1",
+ "generated_at": "2026-12-17T15:06:13+09:00"
 }
