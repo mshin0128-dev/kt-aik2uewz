@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-18T11:57:31+09:00",
+ "source_mtime": "2026-12-18T21:29:26+09:00",
  "parts": [
   "胸",
   "背中",
@@ -13862,13 +13862,18 @@
    "note": null
   },
   "2026-12-18": {
-   "kcal": null,
+   "kcal": 1720,
    "kcal_range": null,
-   "protein": null,
-   "items": [],
+   "protein": 69,
+   "items": [
+    {
+     "time": "21:29",
+     "text": "(食べた時刻は未確認・公式栄養表示未確認のため過去の基準で概算)珍遊 ラーメン並想定 概算 約750kcal・P約28g/チャーシュートッピング(枚数未確認) 概算 約200kcal・P約15g/替え玉 概算 約170kcal・P約6g/チャーシュー丼(サイズ未確認) 概算 約600kcal・P約20g"
+    }
+   ],
    "note": null
   }
  },
- "content_hash": "9d4cfb0d2b16",
- "generated_at": "2026-12-18T11:59:01+09:00"
+ "content_hash": "1f5cd42c733e",
+ "generated_at": "2026-12-18T21:30:29+09:00"
 }
