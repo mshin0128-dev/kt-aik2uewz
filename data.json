@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-17T22:09:08+09:00",
+ "source_mtime": "2026-12-18T11:57:31+09:00",
  "parts": [
   "胸",
   "背中",
@@ -11598,6 +11598,11 @@
    "date": "2026-12-17",
    "kg": 74.8,
    "raw": "- 11:27 体重 74.8kg"
+  },
+  {
+   "date": "2026-12-18",
+   "kg": 75.4,
+   "raw": "- 11:57 体重 75.4kg"
   }
  ],
  "exercises": [
@@ -13855,8 +13860,15 @@
     }
    ],
    "note": null
+  },
+  "2026-12-18": {
+   "kcal": null,
+   "kcal_range": null,
+   "protein": null,
+   "items": [],
+   "note": null
   }
  },
- "content_hash": "5c45457f3f74",
- "generated_at": "2026-12-17T22:10:11+09:00"
+ "content_hash": "9d4cfb0d2b16",
+ "generated_at": "2026-12-18T11:59:01+09:00"
 }
