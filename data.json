@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-19T15:18:05+09:00",
+ "source_mtime": "2026-12-19T16:43:35+09:00",
  "parts": [
   "胸",
   "背中",
@@ -14081,13 +14081,18 @@
    "note": null
   },
   "2026-12-19": {
-   "kcal": null,
+   "kcal": 958,
    "kcal_range": null,
-   "protein": null,
-   "items": [],
+   "protein": 41.6,
+   "items": [
+    {
+     "time": "16:43",
+     "text": "(食べた時刻は未確認)無糖グラノーラ100g 476kcal・P18.6g/ヨーグルト200g 概算 約120kcal・P10.0g/バナナ3本 概算 約270kcal・P3.0g/オイコス(P10g・味未確認) 概算 約92kcal・P10.0g"
+    }
+   ],
    "note": null
   }
  },
- "content_hash": "3b31a00832cb",
- "generated_at": "2026-12-19T15:19:27+09:00"
+ "content_hash": "f0bae4f782be",
+ "generated_at": "2026-12-19T16:44:57+09:00"
 }
