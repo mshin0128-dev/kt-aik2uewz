@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-25T13:23:19+09:00",
+ "source_mtime": "2026-12-25T14:05:39+09:00",
  "parts": [
   "胸",
   "背中",
@@ -14180,13 +14180,18 @@
    "note": null
   },
   "2026-12-25": {
-   "kcal": null,
+   "kcal": 1047,
    "kcal_range": null,
-   "protein": null,
-   "items": [],
+   "protein": 56.6,
+   "items": [
+    {
+     "time": "14:04",
+     "text": "(食べた時刻は未確認・写真あり)豚しゃぶのパスタサラダ(表示)256kcal・P12.8g/大盛 牛肉のすき焼き風パスタ(表示)684kcal・P23.8g/ザバス ミルクプロテイン 脂肪0 200ml(表示)107kcal・P20.0g"
+    }
+   ],
    "note": null
   }
  },
- "content_hash": "a18f14b266a8",
- "generated_at": "2026-12-25T13:24:42+09:00"
+ "content_hash": "599f188f5978",
+ "generated_at": "2026-12-25T14:06:16+09:00"
 }
