@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-27T07:08:59+09:00",
+ "source_mtime": "2026-12-27T07:09:28+09:00",
  "parts": [
   "胸",
   "背中",
@@ -14198,8 +14198,20 @@
     }
    ],
    "note": null
+  },
+  "2026-12-26": {
+   "kcal": 1431,
+   "kcal_range": null,
+   "protein": 55.5,
+   "items": [
+    {
+     "time": "07:09",
+     "text": "夜・時刻未確認(12/27 07:09報告・12/26分)マクドナルド ビッグマック 公式 524kcal・P26.1g/マックフライポテトL 公式 517kcal・P7.0g/エグチ(エッグチーズバーガー) 公式 390kcal・P22.4g"
+    }
+   ],
+   "note": null
   }
  },
- "content_hash": "baa0d5d395f6",
- "generated_at": "2026-12-27T07:09:00+09:00"
+ "content_hash": "208f63444f58",
+ "generated_at": "2026-12-27T07:10:32+09:00"
 }
