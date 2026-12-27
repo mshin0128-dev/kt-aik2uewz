@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-27T19:51:52+09:00",
+ "source_mtime": "2026-12-27T20:36:53+09:00",
  "parts": [
   "胸",
   "背中",
@@ -11797,6 +11797,46 @@
      "load_reps": null,
      "volume_kg": null,
      "hands": null
+    },
+    {
+     "date": "2026-12-27",
+     "time": "20:35",
+     "exercise": "インクラインダンベルプレス",
+     "part": "胸",
+     "weight_kg": 15.0,
+     "weight_type": "片手",
+     "reps": [
+      10
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "20:35 インクラインダンベルプレス 片手15kg×10(3セット目) /負荷量 30kg×10=300kg",
+     "load_kg": 30.0,
+     "load_reps": 10,
+     "volume_kg": 300.0,
+     "hands": "両手",
+     "total_kg": 30.0
+    },
+    {
+     "date": "2026-12-27",
+     "time": "20:36",
+     "exercise": "インクラインダンベルプレス",
+     "part": "胸",
+     "weight_kg": 15.0,
+     "weight_type": "片手",
+     "reps": [
+      10
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "20:36 インクラインダンベルプレス 片手15kg×10(4セット目) /負荷量 30kg×10=300kg",
+     "load_kg": 30.0,
+     "load_reps": 10,
+     "volume_kg": 300.0,
+     "hands": "両手",
+     "total_kg": 30.0
     }
    ],
    "summary_only": null
@@ -14491,6 +14531,6 @@
    "note": null
   }
  },
- "content_hash": "67f862b9e6a1",
- "generated_at": "2026-12-27T19:53:03+09:00"
+ "content_hash": "758753ab418c",
+ "generated_at": "2026-12-27T20:37:23+09:00"
 }
