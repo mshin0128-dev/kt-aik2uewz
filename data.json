@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-27T17:33:52+09:00",
+ "source_mtime": "2026-12-27T17:37:16+09:00",
  "parts": [
   "胸",
   "背中",
@@ -11678,6 +11678,27 @@
      "volume_kg": 200.0,
      "hands": "両手",
      "total_kg": 20.0
+    },
+    {
+     "date": "2026-12-27",
+     "time": "17:37",
+     "exercise": "ダンベルオーバーヘッドエクステンション",
+     "part": "三頭",
+     "weight_kg": 10.0,
+     "weight_type": "ダンベル1個",
+     "reps": [
+      15
+     ],
+     "sets": 1,
+     "unknown": [
+      "片手/合計の別"
+     ],
+     "note": null,
+     "raw": "17:37 ダンベルオーバーヘッドエクステンション ダンベル1個10kg×15(3セット目) /負荷量 10kg×15=150kg",
+     "load_kg": 10.0,
+     "load_reps": 15,
+     "volume_kg": 150.0,
+     "hands": null
     }
    ],
    "summary_only": null
@@ -14372,6 +14393,6 @@
    "note": null
   }
  },
- "content_hash": "b3d6991d15ec",
- "generated_at": "2026-12-27T17:34:34+09:00"
+ "content_hash": "ed1b66058816",
+ "generated_at": "2026-12-27T17:38:06+09:00"
 }
