@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-30T00:05:36+09:00",
+ "source_mtime": "2026-12-30T00:07:35+09:00",
  "parts": [
   "胸",
   "背中",
@@ -12088,6 +12088,26 @@
      "volume_kg": 210.0,
      "hands": "両手",
      "total_kg": 30.0
+    },
+    {
+     "date": "2026-12-29",
+     "time": "00:07",
+     "exercise": "ショルダープレス",
+     "part": "肩",
+     "weight_kg": 15.0,
+     "weight_type": "片手",
+     "reps": [
+      4
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "00:07(12/30深夜・12/29分)ショルダープレス 片手15kg×4(3セット目) /負荷量 30kg×4=120kg",
+     "load_kg": 30.0,
+     "load_reps": 4,
+     "volume_kg": 120.0,
+     "hands": "両手",
+     "total_kg": 30.0
     }
    ],
    "summary_only": null
@@ -14796,6 +14816,6 @@
    "note": null
   }
  },
- "content_hash": "82df6f09362f",
- "generated_at": "2026-12-30T00:06:43+09:00"
+ "content_hash": "427077b0b12d",
+ "generated_at": "2026-12-30T00:08:15+09:00"
 }
