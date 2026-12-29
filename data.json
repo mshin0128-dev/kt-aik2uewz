@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-28T19:59:27+09:00",
+ "source_mtime": "2026-12-29T23:39:54+09:00",
  "parts": [
   "胸",
   "背中",
@@ -11925,6 +11925,32 @@
     }
    ],
    "summary_only": null
+  },
+  {
+   "date": "2026-12-29",
+   "entries": [
+    {
+     "date": "2026-12-29",
+     "time": "23:39",
+     "exercise": "ダンベルベンチプレス",
+     "part": "胸",
+     "weight_kg": 20.0,
+     "weight_type": "片手",
+     "reps": [
+      9
+     ],
+     "sets": 1,
+     "unknown": [],
+     "note": null,
+     "raw": "23:39 ダンベルベンチプレス 片手20kg×9(1セット目) /負荷量 40kg×9=360kg",
+     "load_kg": 40.0,
+     "load_reps": 9,
+     "volume_kg": 360.0,
+     "hands": "両手",
+     "total_kg": 40.0
+    }
+   ],
+   "summary_only": null
   }
  ],
  "bodyweight": [
@@ -14621,8 +14647,15 @@
    "protein": null,
    "items": [],
    "note": null
+  },
+  "2026-12-29": {
+   "kcal": null,
+   "kcal_range": null,
+   "protein": null,
+   "items": [],
+   "note": null
   }
  },
- "content_hash": "fdea6b12fdf4",
- "generated_at": "2026-12-28T20:00:07+09:00"
+ "content_hash": "c0708874e0a5",
+ "generated_at": "2026-12-29T23:41:13+09:00"
 }
