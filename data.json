@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "log.md",
- "source_mtime": "2026-12-30T14:50:32+09:00",
+ "source_mtime": "2026-12-31T18:52:35+09:00",
  "parts": [
   "胸",
   "背中",
@@ -14933,8 +14933,20 @@
     }
    ],
    "note": null
+  },
+  "2026-12-31": {
+   "kcal": 107,
+   "kcal_range": null,
+   "protein": 20,
+   "items": [
+    {
+     "time": "18:52",
+     "text": "(飲んだ時刻は未確認)ザバスプロテイン(P20g)1本 概算 約107kcal(107kcal/本想定・味未確認)・P20.0g"
+    }
+   ],
+   "note": null
   }
  },
- "content_hash": "b145a27715f7",
- "generated_at": "2026-12-30T14:51:21+09:00"
+ "content_hash": "f74e0d2a1e92",
+ "generated_at": "2026-12-31T18:54:04+09:00"
 }
